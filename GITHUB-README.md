@@ -17,6 +17,12 @@ Anime, digital art, and interior design shaped the way I composed Between Worlds
 - [Ishani OS](https://github.com/arni1596/ishani-os) · I built a local Flask app for tasks, decisions and weekly reviews, alongside a Python CLI for project checkpoints and source tracking.
 - [Agent Calendar Orchestration](https://github.com/arni1596/agent-calendar-orchestration-poc) · I built a scheduling proof of concept that explains how it reaches a recommendation. The portfolio runs its Python rules in the browser.
 
+## Analytics projects
+
+- [Revenue & Customer Intelligence](https://github.com/arni1596/revenue-customer-intelligence) · PostgreSQL and Excel analysis of UCI Online Retail II. Tracks sales, returns, repeat purchasing and customer segments.
+- [GTM Intelligence & Funnel Diagnostics](https://github.com/arni1596/gtm-intelligence-funnel-diagnostics) · A synthetic lead cohort used to test funnel, seller capacity and first-touch SLA tradeoffs in PostgreSQL.
+- [AI Quality & Operational Reliability](https://github.com/arni1596/ai-quality-operational-reliability) · A deterministic evaluator for labeled synthetic business messages, with policy evidence, error analysis and rollout alerts.
+
 ## Credentials
 
 - Certified ScrumMaster (Scrum Alliance)
