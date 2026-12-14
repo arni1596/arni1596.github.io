@@ -46,9 +46,50 @@
       <div><h2 id="exhibition-title">The exhibition</h2><p>Walk through Between Worlds, PARALLAX, Ishani OS and the Calendar dry run in the interactive studio.</p></div>
       <a class="launch" href="/exhibition/">Enter the exhibition <span aria-hidden="true">↗</span></a>
     </section>
+    <section class="captures" aria-labelledby="worlds-title">
+      <div class="captures-copy">
+        <h2 id="worlds-title">Between <em>Worlds</em></h2>
+        <p>Stills from the six environments: a simulated ocean, the Passage, and the Universe. The opening panorama stays the credited Milky Way frame.</p>
+        <a href="/projects/between-worlds/">Open Between Worlds <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="capture-grid">
+        <figure>
+          <a href="/projects/between-worlds/"><img src="/assets/between-worlds/surface.jpg" width="1200" height="800" alt="Moonlight across a simulated ocean in Between Worlds"></a>
+          <figcaption>Ocean surface</figcaption>
+        </figure>
+        <figure>
+          <a href="/projects/between-worlds/"><img src="/assets/between-worlds/passage.jpg" width="1200" height="800" alt="The Passage, with astronomical dust and stars" loading="lazy"></a>
+          <figcaption>Passage</figcaption>
+        </figure>
+        <figure>
+          <a href="/projects/between-worlds/"><img src="/assets/between-worlds/universe.jpg" width="1200" height="800" alt="The Universe environment, showing a galaxy" loading="lazy"></a>
+          <figcaption>Universe</figcaption>
+        </figure>
+      </div>
+      <p class="capture-note">Astronomical imagery in these stills stays under the Between Worlds credits. The opening panorama is <a href="https://www.eso.org/public/images/eso0932a/">ESO / S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </section>
+    <section class="risk" id="risk" aria-labelledby="risk-title">
+      <div class="risk-copy">
+        <p class="work-kind">Operational decision support</p>
+        <h2 id="risk-title">Risk &amp; readiness</h2>
+        <p>Overdue tasks, repeated handoffs and rework can tell a different story than a status field. This demonstration uses the documented scoring formula from Operational Risk Intelligence. A low score can still be missing a separate readiness control.</p>
+        <p class="risk-note">Illustrative weights: 40% overdue days, 30% handoffs, 20% priority, 10% rework. Stable at 30 or below, watch from 31 to 60, at risk at 61 or above. Sample policy, not an enterprise calibration, and not one of the analytics studies above.</p>
+        <a href="https://github.com/arni1596/operational-risk-intelligence">Operational Risk Intelligence <span aria-hidden="true">↗</span></a>
+      </div>
+      <form class="lab" aria-label="Documented risk model">
+        <p class="work-kind">Try the documented risk model</p>
+        <label>Overdue days <output id="o0">120</output><input id="overdue" type="range" min="0" max="150" value="120"></label>
+        <label>Handoffs <output id="o1">8</output><input id="handoffs" type="range" min="0" max="20" value="8"></label>
+        <label>Priority weight <output id="o2">50</output><input id="priority" type="range" min="0" max="100" value="50"></label>
+        <label>Rework count <output id="o3">6</output><input id="rework" type="range" min="0" max="30" value="6"></label>
+        <p class="score" aria-live="polite"><span id="score">61</span> <span id="flag">At risk</span></p>
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <p class="risk-advice" id="advice">Review ownership, blockers and escalation needs.</p>
+      </form>
+    </section>
     <section id="analytics" class="reading" aria-labelledby="analytics-title">
       <h2 id="analytics-title">Analytics projects</h2>
-      <ul><li><a href="https://github.com/arni1596/revenue-customer-intelligence">Revenue &amp; Customer Intelligence</a><p>PostgreSQL and Excel analysis of UCI Online Retail II. Tracks sales, returns, repeat purchasing and customer segments.</p></li><li><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">GTM Intelligence &amp; Funnel Diagnostics</a><p>A synthetic lead cohort used to test funnel, seller capacity and first-touch SLA tradeoffs in PostgreSQL.</p></li><li><a href="https://github.com/arni1596/ai-quality-operational-reliability">AI Quality &amp; Operational Reliability</a><p>A deterministic evaluator for labeled synthetic business messages, with policy evidence, error analysis and rollout alerts.</p></li></ul>
+      <ul><li><a href="https://github.com/arni1596/revenue-customer-intelligence">Revenue &amp; Customer Intelligence</a><p>PostgreSQL and Excel analysis of UCI Online Retail II. Net transaction value is £19.45 million, and exact-match deduplication lowers it by £431,716.87. The report keeps both treatments.</p></li><li><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">GTM Intelligence &amp; Funnel Diagnostics</a><p>12,000 synthetic leads, not a Salesforce measurement. At 25% capacity, 1,195 stay open, and 57.1% of that backlog sits in five seller queues.</p></li><li><a href="https://github.com/arni1596/ai-quality-operational-reliability">AI Quality &amp; Operational Reliability</a><p>Synthetic messages. Recall falls from 71.4% in holdout to 50% in monitoring. Both miss the 85% rollout gate.</p></li></ul>
     </section>
     <section id="about" class="reading about" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>
@@ -65,5 +106,24 @@
     <a href="https://github.com/arni1596">GitHub</a>
     <a href="/credits.html">Artwork and source credits</a>
   </footer>
+  <script>
+    const ids = ['overdue', 'handoffs', 'priority', 'rework'];
+    function updateRisk() {
+      const values = ids.map((id, index) => {
+        const amount = Number(document.getElementById(id).value);
+        document.getElementById('o' + index).textContent = amount;
+        return amount;
+      });
+      const score = Math.floor((4 * values[0] + 3 * values[1] + 2 * values[2] + values[3] + 5) / 10);
+      document.getElementById('score').textContent = score;
+      document.getElementById('flag').textContent = score <= 30 ? 'Stable' : score <= 60 ? 'Watch' : 'At risk';
+      document.getElementById('advice').textContent = score <= 30
+        ? 'No immediate risk signal under these rules.'
+        : score <= 60 ? 'Review the contributing signals.' : 'Review ownership, blockers and escalation needs.';
+      document.getElementById('bar').style.width = Math.min(100, score) + '%';
+    }
+    ids.forEach(id => document.getElementById(id).addEventListener('input', updateRisk));
+    updateRisk();
+  </script>
 </body>
 </html>

@@ -58,7 +58,9 @@ h1, h2, h3, p, figure, dl, dd { margin: 0; }
 .placeholder--trans-in { transition: transform .45s cubic-bezier(.165,.84,.44,1); }
 .placeholder img { width: 100%; height: 100%; object-fit: cover; }
 .project-nav { padding-block: 1.45rem; font-size: .9rem; }
-.project-water { grid-column: 1 / -1; }
+.project-water, .world-captures { grid-column: 1 / -1; }
+.world-captures { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: .7rem; margin-top: 1rem; }
+.world-captures img { width: 100%; height: clamp(140px, 18vw, 240px); object-fit: cover; }
 .water { min-height: clamp(20rem, 57vw, 43rem); }
 .water::after { content: none; }
 #wake, #inspect-plate { background: transparent; border: 0; padding: .55rem 0; text-decoration: underline; text-underline-offset: .22em; }
@@ -103,6 +105,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 }
 @media (prefers-reduced-motion: reduce) {
   .placeholder--trans-in { transition: none; }
+  html { scroll-behavior: auto; }
 }
 
 .spatial-home {
@@ -129,6 +132,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 .exhibition-heading h1 em { font-weight: 400; }
 .exhibition-heading p { color: var(--muted); padding-left: .5rem; font-size: clamp(.93rem, 1.33vw, 1.2rem); }
 .exhibition-heading nav { display: flex; flex-wrap: wrap; gap: .4rem 1.05rem; font-size: .85rem; }
+.exhibition-heading nav a { display: inline-flex; align-items: center; min-height: 24px; }
 .exhibition-view {
   --room-h: clamp(365px, 59vh, 570px);
   height: var(--room-h); position: relative; isolation: isolate; background: #262332;
@@ -328,5 +332,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .analytics-intro, .analysis-index > li { grid-template-columns: minmax(0, 1fr); }
   .analysis-evidence { padding: .15rem 0 .15rem .85rem; }
   .analytics-intro { gap: 1.18rem; }
+  .world-captures { grid-template-columns: 1fr; }
+  .world-captures img { height: 180px; }
   .analysis-evidence span { display: inline; margin-right: .22rem; }
 }
