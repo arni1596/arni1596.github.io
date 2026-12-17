@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ishani Talukder, Business Analysis Intern at Salesforce. Selected work in analytics, software and scientific visualization.">
+  <meta name="description" content="Ishani Talukder, Business Analysis Intern at Salesforce. Business systems, CRM integrity, decision intelligence and interactive software.">
   <meta property="og:title" content="Ishani Talukder">
   <meta property="og:description" content="Business analysis at Salesforce, independent software, and interactive work in science and art.">
   <meta property="og:type" content="website">
@@ -12,14 +12,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Ishani Talukder</title>
   <link rel="icon" href="/assets/m101.png" type="image/png">
-  <link rel="stylesheet" href="/home.css?v=20261214b">
+  <link rel="stylesheet" href="/home.css?v=20261217-evidence">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead page-width">
     <a class="signature" href="/" aria-label="Ishani Talukder home">Ishani <em>Talukder</em></a>
     <nav aria-label="Main navigation">
-      <a href="#work">Work</a><a href="#about">About</a><a href="/exhibition/">Exhibition</a><a class="resume" href="/assets/resume.html">Résumé <span aria-hidden="true">↗</span></a>
+      <a href="#case-studies">Case studies</a><a href="#work">Creative work</a><a href="#about">About</a><a href="/exhibition/">Exhibition</a><a class="resume" href="/assets/resume.html">Résumé <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
   <main id="main" class="page-width">
@@ -27,8 +27,8 @@
       <div class="intro">
         <h1 id="name">Ishani <em>Talukder</em></h1>
         <p class="role">Business Analysis Intern at Salesforce</p>
-        <p class="experience" id="experience">I help clarify requirements, investigate CRM data with SOQL and Excel, and support user acceptance testing. Outside work, I build software and explore how code can make data, light and motion visible.</p>
-        <div class="actions"><a href="#work">View selected work <span aria-hidden="true">↓</span></a><a href="https://github.com/arni1596">GitHub <span aria-hidden="true">↗</span></a></div>
+        <p class="experience" id="experience">I translate ambiguous business problems into requirements, testable rules and reliable workflows. At Salesforce, I support CRM investigation, user acceptance testing and AI-assisted sales operations. Outside work, I build independent systems and interactive experiences.</p>
+        <div class="actions"><a href="#case-studies">Explore case studies <span aria-hidden="true">↓</span></a><a href="https://github.com/arni1596">GitHub <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="art">
         <a href="/projects/between-worlds/" aria-label="Read the Between Worlds case study">
@@ -38,9 +38,34 @@
         <figcaption><a href="https://www.eso.org/public/images/eso0932a/">ESO / S. Brunier</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Cropped panorama</figcaption>
       </figure>
     </section>
+    <section class="proof" id="case-studies" aria-labelledby="proof-title">
+      <div class="proof-head">
+        <div><p class="work-kind">Business systems &amp; decision intelligence</p><h2 id="proof-title">From uncertainty<br>to <em>evidence.</em></h2></div>
+        <p>Three independent projects showing how I investigate problems, define rules, validate decisions and surface exceptions. Synthetic and sandbox evidence is labeled throughout.</p>
+      </div>
+      <article class="proof-feature">
+        <div class="proof-story">
+          <p class="proof-kicker">CRM reconciliation · Sandbox case study</p>
+          <h3>When the CRM<br>disagrees with reality.</h3>
+          <p>Bellhaven’s facility directory and CRM disagreed. I reviewed proposed account changes, protected historical billing records, rejected unsupported edits and held an ambiguous duplicate for review.</p>
+          <a class="proof-cta" href="/projects/bellhaven/">Read the Bellhaven case study <span aria-hidden="true">↗</span></a>
+          <a class="proof-source" href="https://github.com/arni1596/bellhaven-crm-reconciliation">Source, tests &amp; incident record <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="proof-evidence">
+          <div class="proof-metric"><strong>25</strong><span>Approved CRM operations</span></div>
+          <div class="proof-metric"><strong>127</strong><span>Accounts in later read-back</span></div>
+          <div class="proof-metric"><strong>24</strong><span>Automated in-memory tests</span></div>
+          <div class="proof-foot">AI-assisted implementation. My contribution: review, business-rule decisions, verification and exception handling. No revenue impact calculated.</div>
+        </div>
+      </article>
+      <div class="proof-pair">
+        <article><p class="work-kind">Decision intelligence · Synthetic data</p><h3>Operational Risk &amp; Readiness</h3><p>Separate urgency from readiness. Explainable scoring, sensitivity analysis, evidence states and a deterministic control decision trace.</p><div class="proof-links"><a href="#risk">Try the scoring model</a><a href="https://github.com/arni1596/operational-risk-intelligence">Source &amp; tests ↗</a></div></article>
+        <article><p class="work-kind">Workflow automation · Mock calendar</p><h3>Policy-driven Calendar Orchestration</h3><p>Turn scheduling constraints into a reviewable recommendation with conflict filtering, dry-run previews and decision traces.</p><div class="proof-links"><a href="/projects/calendar/">Open interactive case study</a><a href="https://github.com/arni1596/agent-calendar-orchestration-poc">Python source ↗</a></div></article>
+      </div>
+    </section>
     <section class="selected" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Selected <em>work</em></h2>
-      <ul class="work-list"><li><a href="/projects/parallax/"><span class="work-kind">Scientific visualization</span><span class="work-title">PARALLAX</span><span>Infrared observations with their sources, masks and limitations intact.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="/projects/ishani-os/"><span class="work-kind">Independent software</span><span class="work-title">Ishani OS</span><span>A local workspace for tasks, decisions and weekly reviews.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="/projects/calendar/"><span class="work-kind">Workflow automation</span><span class="work-title">Agent Calendar Orchestration</span><span>A live Python dry run that explains why it recommends a time.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
+      <h2 id="work-title">Creative &amp; <em>technical work</em></h2>
+      <ul class="work-list"><li><a href="/projects/parallax/"><span class="work-kind">Scientific visualization</span><span class="work-title">PARALLAX</span><span>Infrared observations with their sources, masks and limitations intact.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="/projects/ishani-os/"><span class="work-kind">Independent software</span><span class="work-title">Ishani OS</span><span>A local workspace for tasks, decisions and weekly reviews.</span><span class="arrow" aria-hidden="true">↗</span></a></li><li><a href="/projects/calendar/"><span class="work-kind">Workflow automation</span><span class="work-title">Agent Calendar Orchestration</span><span>A browser-based demonstration of policy-driven scheduling.</span><span class="arrow" aria-hidden="true">↗</span></a></li></ul>
     </section>
     <section class="more" aria-labelledby="exhibition-title">
       <div><h2 id="exhibition-title">The exhibition</h2><p>Walk through Between Worlds, PARALLAX, Ishani OS and the Calendar dry run in the interactive studio.</p></div>
