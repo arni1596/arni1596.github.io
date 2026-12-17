@@ -32,7 +32,8 @@ async function run() {
           assert.equal(await page.locator('#flag').textContent(), 'Stable');
           await page.locator('a.proof-cta').click();
           assert.match(page.url(), /\/projects\/bellhaven\/$/);
-          await page.goBack();
+          await page.goto('http://127.0.0.1:8765/');
+          await page.locator('#case-studies').waitFor();
           await page.locator('#case-studies').screenshot({path:'qa-artifacts/proof-'+width+'.png'});
         } else {
           await page.screenshot({path:'qa-artifacts/bellhaven-'+width+'.png',fullPage:true});
