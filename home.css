@@ -232,3 +232,55 @@ h1 em { color:#d3a07b; }
   .proof-story { border-right:0;border-bottom:1px solid var(--line); }
   .capture-grid figure:nth-child(2),.capture-grid figure:nth-child(3) { margin-top:0; }
 }
+
+
+/* Independent creative studio — charcoal / periwinkle */
+:root {
+  --ink:#f4f3f7; --paper:#17171c; --field:#292932; --deep:#202027;
+  --accent:#b6a6ff; --gold:#b6a6ff; --line:#45454f;
+  --serif:Rethink, 'Arial', sans-serif;
+  color:var(--ink); background:var(--paper);
+}
+body {
+  background-color:var(--paper);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.055' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+em { font-style:normal; }
+h1,h2,.work-title,.proof-story h3,.proof-pair h3,.proof-metric strong { font-weight:800; }
+.signature { font-weight:800; text-transform:uppercase; letter-spacing:-.055em; color:var(--ink); }
+.signature em { color:inherit; margin-left:.25em; }
+.masthead nav .resume,.proof-cta,.launch { background:var(--accent); color:var(--paper); }
+a:focus-visible,button:focus-visible,input:focus-visible { outline-color:var(--accent); }
+.skip-link { background:var(--ink); color:var(--paper); }
+.opening { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); position:relative; }
+.intro { min-width:0; padding-block:clamp(2.5rem,7vw,7rem); }
+.intro::before { content:"PORTFOLIO / CHICAGO"; display:block; color:var(--accent); font: .72rem/1.4 monospace; letter-spacing:.13em; margin-bottom:1.6rem; }
+h1 { font-size:clamp(3rem,7.4vw,7.6rem); line-height:.86; letter-spacing:-.075em; text-transform:uppercase; color:var(--ink); }
+h1 em { display:block; color:inherit; }
+.experience,.proof-head > p,.proof-foot,.art figcaption,.capture-grid figcaption,.capture-note,.lab .work-kind,.risk-note,.risk-advice { color:#c1bfcd; }
+.actions a:first-child,.proof-pair a,.proof-links a,.work-kind,.reading a,.proof-kicker,.proof-metric strong { color:var(--accent); }
+.art { padding-block:clamp(2rem,6vw,5rem); }
+.art > a { background:var(--deep); border:1px solid var(--line); padding:0; }
+.art img { aspect-ratio:1.12; }
+.art-title { color:var(--ink); font-weight:750; padding:1rem 2.5rem 1rem 1rem; }
+.art-title em { color:var(--accent); }
+.art-title .arrow { right:1rem; top:1.2rem; }
+.proof-feature,.more,.risk { background:var(--deep); color:var(--ink); border-color:var(--line); }
+.proof-source { color:var(--ink); }
+.proof-evidence { background:var(--field); color:var(--ink); }
+.proof-metric,.lab,.capture-grid a { border-color:var(--line); }
+.lab,.capture-grid a { background:var(--paper); }
+.bar { background:var(--line); }
+.proof-pair article,.work-list li { counter-increment:studio-item; }
+.proof-pair,.work-list { counter-reset:studio-item; }
+.proof-pair article::before,.work-list a::before { content:"0" counter(studio-item) " /"; color:var(--accent); font:.75rem monospace; letter-spacing:.1em; }
+.work-list { grid-template-columns:1.2fr .85fr .95fr; }
+.work-list a > span:nth-child(3) { font-size:.9rem; }
+.capture-grid { grid-template-columns:1.5fr .85fr 1fr; }
+@media(max-width:760px) {
+  .opening,.work-list,.capture-grid { grid-template-columns:1fr; }
+  .intro { padding-block:2.5rem 1.5rem; }
+  h1 { font-size:clamp(2.5rem,11.4vw,5.5rem); }
+  .art { padding-block:1rem 2rem; }
+  .art img { aspect-ratio:1.65; }
+}
