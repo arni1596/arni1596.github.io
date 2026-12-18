@@ -284,3 +284,14 @@ h1 em { display:block; color:inherit; }
   .art { padding-block:1rem 2rem; }
   .art img { aspect-ratio:1.65; }
 }
+
+
+/* Plain language and restrained typography. */
+.intro::before,.proof-pair article::before,.work-list a::before { content:none; }
+.signature { text-transform:none; letter-spacing:-.035em; }
+.work-kind,.proof-kicker { text-transform:none; letter-spacing:0; font-size:.85rem; }
+h1 { font-family:Rethink,Arial,sans-serif; font-weight:800; }
+h1 span { display:block; }
+body { background-image:none; }
+.art-title { padding:1rem; }
+.work-list a { padding:1rem; }
