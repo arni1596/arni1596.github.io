@@ -19,7 +19,7 @@
   <header class="masthead page-width">
     <a class="signature" href="/" aria-label="Ishani Talukder home">Ishani Talukder</a>
     <nav aria-label="Main navigation">
-      <a href="#case-studies">Case Studies</a><a href="#work">Creative Work</a><a href="#about">About</a><a href="/exhibition/">Exhibition</a><a class="resume" href="/assets/resume.html">Resume </a>
+      <a href="#case-studies">Case Studies</a><a href="#analytics">Analytics</a><a href="#work">Creative Work</a><a href="#about">About</a><a href="/exhibition/">Exhibition</a><a class="resume" href="/assets/resume.html">Resume </a>
     </nav>
   </header>
   <main id="main" class="page-width">
@@ -41,7 +41,7 @@
     <section class="proof" id="case-studies" aria-labelledby="proof-title">
       <div class="proof-head">
         <div><p class="work-kind">Business systems &amp; decision intelligence</p><h2 id="proof-title">From uncertainty<br>to <em>evidence.</em></h2></div>
-        <p>Three independent projects showing how I investigate problems, define rules, validate decisions and surface exceptions. Synthetic and sandbox evidence is labeled throughout.</p>
+        <p>I used independent projects to investigate business problems, test rules and review exceptions. I used AI assistance for implementation, testing and documentation.</p>
       </div>
       <article class="proof-feature">
         <div class="proof-story">
@@ -49,12 +49,12 @@
           <h3>When the CRM <br>disagrees with reality.</h3>
           <p>Bellhaven’s facility directory and CRM disagreed. I reviewed proposed account changes, protected historical billing records, rejected unsupported edits and held an ambiguous duplicate for review.</p>
           <a class="proof-cta" href="/projects/bellhaven/">Read the Bellhaven case study </a>
-          <a class="proof-source" href="https://github.com/arni1596/bellhaven-crm-reconciliation">Source, tests &amp; incident record </a>
+          <a class="proof-source" href="https://github.com/arni1596/bellhaven-crm-reconciliation">Source, tests &amp; synthetic replay </a>
         </div>
         <div class="proof-evidence">
           <div class="proof-metric"><strong>25</strong><span>Approved CRM operations</span></div>
           <div class="proof-metric"><strong>127</strong><span>Accounts in later read-back</span></div>
-          <div class="proof-metric"><strong>24</strong><span>Automated in-memory tests</span></div>
+          <div class="proof-metric"><strong>24</strong><span>In-memory tests in the original release</span></div>
           <div class="proof-foot">AI-assisted implementation. My contribution: review, business-rule decisions, verification and exception handling. No revenue impact calculated.</div>
         </div>
       </article>
@@ -62,6 +62,10 @@
         <article><p class="work-kind">Decision intelligence · Synthetic data</p><h3>Operational Risk &amp; Readiness</h3><p>Separate urgency from readiness. Explainable scoring, sensitivity analysis, evidence states and a deterministic control decision trace.</p><div class="proof-links"><a href="#risk">Try the scoring model</a><a href="https://github.com/arni1596/operational-risk-intelligence">Source &amp; tests</a></div></article>
         <article><p class="work-kind">Workflow automation · Mock calendar</p><h3>Policy-driven Calendar Orchestration</h3><p>Turn scheduling constraints into a reviewable recommendation with conflict filtering, dry-run previews and decision traces.</p><div class="proof-links"><a href="/projects/calendar/">Open interactive case study</a><a href="https://github.com/arni1596/agent-calendar-orchestration-poc">Python source</a></div></article>
       </div>
+    </section>
+    <section id="analytics" class="reading" aria-labelledby="analytics-title">
+      <h2 id="analytics-title">Business and analytics</h2>
+      <ul><li><a href="https://github.com/arni1596/bellhaven-crm-reconciliation">Bellhaven CRM Reconciliation</a><p>When ownership changes, merging the wrong accounts can move billing or receivables to the wrong record. I reviewed and approved 25 reconciliation decisions.</p><p>Use explicit matches where the evidence supports them. Send ambiguous records and ownership changes to human review. The runnable replay uses invented records.</p><p><a class="evidence-link" href="https://github.com/arni1596/bellhaven-crm-reconciliation#review-in-60-seconds" aria-label="View evidence for Bellhaven CRM Reconciliation">View evidence</a></p></li><li><a href="https://github.com/arni1596/quote-to-invoice-exception-intelligence">Quote-to-Invoice Exception Intelligence</a><p>I scoped a PostgreSQL and Excel simulation to trace mismatches from quotes to invoices. The 13 fictional orders yielded five confirmed exceptions and five review signals.</p><p>Investigate discrepancies before approving any billing change. The $77 confirmed difference is an absolute amount across three rules, with revenue impact undetermined.</p><p><a class="evidence-link" href="/projects/q2i-review/" aria-label="View evidence for Quote-to-Invoice Exception Intelligence">View evidence</a></p></li><li><a href="https://github.com/arni1596/revenue-customer-intelligence">Revenue &amp; Customer Intelligence</a><p>I chose to measure how exact-match rows in UCI Online Retail II affect net transaction value. PostgreSQL and Excel reconcile a £431,716.87 difference between treatments.</p><p>Keep both totals visible until source-level line identifiers can distinguish valid repeat purchases from duplicate records.</p><p><a class="evidence-link" href="https://github.com/arni1596/revenue-customer-intelligence" aria-label="View evidence for Revenue &amp; Customer Intelligence">View evidence</a></p></li><li><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">GTM Intelligence &amp; Funnel Diagnostics</a><p>I scoped a scenario for diagnosing a lead queue with 25% of normal seller capacity. A PostgreSQL replay of synthetic leads put 57.1% of the FIFO backlog with five sellers.</p><p>Review capacity and the oldest due work with those sellers. Intent prioritization improved aggregate SLA results while worsening breaches for low-intent leads.</p><p><a class="evidence-link" href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics" aria-label="View evidence for GTM Intelligence &amp; Funnel Diagnostics">View evidence</a></p></li><li><a href="https://github.com/arni1596/ai-quality-operational-reliability">AI Quality &amp; Operational Reliability</a><p>I scoped a release check against labeled synthetic messages and documented policies. Recall fell to 50% on a shifted batch.</p><p>Pause rollout and review missed cases before changing detection rules. The regression suite and monitoring report show what triggered the alert.</p><p><a class="evidence-link" href="https://github.com/arni1596/ai-quality-operational-reliability" aria-label="View evidence for AI Quality &amp; Operational Reliability">View evidence</a></p></li><li><a href="https://github.com/arni1596/operational-risk-intelligence">Operational Risk Intelligence</a><p>I chose to separate workflow urgency from release readiness. In the synthetic replay, missing owner assessments and stale evidence block readiness.</p><p>Use the score to prioritize work and require current evidence before a release decision. The example uses illustrative thresholds.</p><p><a class="evidence-link" href="https://github.com/arni1596/operational-risk-intelligence#reproduce-the-readiness-example" aria-label="View evidence for Operational Risk Intelligence">View evidence</a></p></li></ul>
     </section>
     <section class="selected" id="work" aria-labelledby="work-title">
       <h2 id="work-title">Creative &amp; <em>technical work</em></h2>
@@ -111,10 +115,6 @@
         <div class="bar" aria-hidden="true"><span id="bar"></span></div>
         <p class="risk-advice" id="advice">Review ownership, blockers and escalation needs.</p>
       </form>
-    </section>
-    <section id="analytics" class="reading" aria-labelledby="analytics-title">
-      <h2 id="analytics-title">Analytics projects</h2>
-      <ul><li><a href="https://github.com/arni1596/revenue-customer-intelligence">Revenue &amp; Customer Intelligence</a><p>PostgreSQL and Excel analysis of UCI Online Retail II. Net transaction value is £19.45 million, and exact-match deduplication lowers it by £431,716.87. The report keeps both treatments.</p></li><li><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">GTM Intelligence &amp; Funnel Diagnostics</a><p>12,000 synthetic leads, not a Salesforce measurement. At 25% capacity, 1,195 stay open, and 57.1% of that backlog sits in five seller queues.</p></li><li><a href="https://github.com/arni1596/ai-quality-operational-reliability">AI Quality &amp; Operational Reliability</a><p>Synthetic messages. Recall falls from 71.4% in holdout to 50% in monitoring. Both miss the 85% rollout gate.</p></li></ul>
     </section>
     <section id="about" class="reading about" aria-labelledby="about-title">
       <h2 id="about-title">About me</h2>

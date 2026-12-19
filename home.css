@@ -295,3 +295,7 @@ h1 span { display:block; }
 body { background-image:none; }
 .art-title { padding:1rem; }
 .work-list a { padding:1rem; }
+
+.reading li .evidence-link { font: inherit; text-underline-offset: .18em; }
+
+.skip-link:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; padding: 0; }
