@@ -13,40 +13,92 @@
   <title>Ishani Talukder</title>
   <link rel="icon" href="/assets/m101.png" type="image/png">
   <link rel="stylesheet" href="/studio.css?v=2">
+  <style>
+    .profile-overview{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);border-block:1px solid var(--line);padding-block:clamp(40px,6vw,88px)}
+    .profile-column:first-child{grid-column:1/7}
+    .profile-column:last-child{grid-column:7/-1;padding-left:var(--gap);border-left:1px solid var(--line)}
+    .profile-column h2{margin-bottom:24px}
+    .profile-column article+article{margin-top:24px;padding-top:24px;border-top:1px solid var(--line)}
+    .profile-column p,.skill-groups p{margin-top:10px;color:var(--muted);max-width:65ch}
+    .profile-column .profile-role,.credential-list .profile-role{color:var(--text);font-weight:650}
+    .profile-meta{font-size:14px;color:var(--muted)}
+    .skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+    .skill-groups h3,.cert-grid h3{font-size:clamp(18px,1.8vw,23px)}
+    .credential-list h3{font-size:clamp(20px,2.2vw,28px)}
+    .reading .cert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);list-style:none;margin:0;padding:0}
+    .reading .cert-grid li,.reading .cert-grid li:last-child{border-bottom:1px solid var(--line);padding:16px 0;margin:0}
+    .reading .cert-grid li:nth-child(-n+2){padding-top:0}
+    .cert-link{padding-top:16px}
+    .analytics-grid,.creative-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:var(--gap)}
+    .analytics-grid article,.creative-project{border:1px solid var(--line);min-width:0}
+    .analytics-grid article{display:flex;flex-direction:column}
+    .analytics-image{display:block;background:#17171b}
+    .analytics-image img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:contain}
+    .analytics-description,.creative-project>div{padding:var(--gap)}
+    .analytics-description p,.creative-project p{margin-top:10px;color:var(--muted)}
+    .analytics-grid article:not(:has(.analytics-image)){justify-content:center}
+    .creative-project{display:block;text-decoration:none}
+    .creative-project:hover h3{text-decoration:underline}
+    .creative-project img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center}
+    .feature-worlds{margin-top:var(--gap)}
+    @media(max-width:900px){.profile-column:first-child,.profile-column:last-child{grid-column:1/-1}.profile-column:last-child{padding-left:0;border-left:0;padding-top:var(--gap);border-top:1px solid var(--line)}}
+    @media(max-width:600px){.analytics-grid,.creative-grid,.skill-groups,.reading .cert-grid{grid-template-columns:1fr}.reading .cert-grid li:nth-child(2){padding-top:16px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="masthead page-width">
     <a class="signature" href="/" aria-label="Ishani Talukder home">Ishani Talukder</a>
     <nav aria-label="Main navigation">
-      <a href="#case-studies">Case Studies</a><a href="#analytics">Analytics</a><a href="#work">Creative Work</a><a href="#about">About</a><a href="/exhibition/">Exhibition</a><a class="resume" href="/assets/resume.html">Resume</a>
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#case-studies">Projects</a><a href="#conference-work">Research</a><a href="#certifications">Certifications</a><a class="resume" href="/assets/resume.html">Resume</a>
     </nav>
   </header>
   <main id="main" class="page-width">
-        <section class="opening" aria-labelledby="name">
+        <section class="opening" id="about" aria-labelledby="name">
       <div class="hero-photo" role="img" aria-label="Ishani looking at a historic artwork in a museum"></div>
       <div class="intro">
         <h1 id="name" aria-label="Ishani Talukder"><span class="name-row" aria-hidden="true"><span class="letter">I</span><span class="letter">S</span><span class="letter">H</span><span class="letter letter-accent">A</span><span class="letter">N</span><span class="letter">I</span></span><span class="name-row" aria-hidden="true"><span class="letter">T</span><span class="letter">A</span><span class="letter">L</span><span class="letter">U</span><span class="letter">K</span><span class="letter">D</span><span class="letter">E</span><span class="letter">R</span></span></h1>
         <div class="hero-copy">
           <p class="role">Business Analysis Intern at Salesforce</p>
-          <p class="experience" id="experience">I work with the Seller Intelligence and Field Strategy team at Salesforce. Outside of work, I build software and experiment with digital art.</p>
-          <div class="actions"><a class="primary" href="#case-studies">Explore my work</a><a href="https://github.com/arni1596">GitHub</a></div>
+          <p class="experience">Management Information Systems student at the University of Illinois Springfield.</p>
+          <div class="actions"><a class="primary" href="#case-studies">Explore my work</a><a href="https://github.com/arni1596">GitHub</a><a href="https://www.linkedin.com/in/ishani-talukder-3b555a207/">LinkedIn</a></div>
         </div>
       </div>
     </section>
-    <section class="feature-worlds" aria-labelledby="feature-title">
-      <img src="/assets/milky-way.jpg" width="1280" height="640" alt="A band of starlight across the Milky Way" decoding="async">
-      <div class="feature-copy">
-        <h2 id="feature-title">Between Worlds</h2>
-        <p>An interactive experience moving from a simulated ocean to astronomical imagery and a real-time mountain lake.</p>
-        <a href="/projects/between-worlds/">View project</a>
+    <section class="profile-overview" aria-label="Professional background">
+      <div id="experience" class="profile-column">
+        <h2>Experience</h2>
+        <article>
+          <h3>Salesforce</h3>
+          <p class="profile-role">Business Analysis Intern, Seller Intelligence &amp; Field Strategy</p>
+          <p class="profile-meta">Chicago, Illinois</p>
+          <p>I work with business and engineering teams on internal sales technology, helping translate requirements into testable changes and investigating issues through CRM data. My work includes user acceptance testing, workflow improvements and Agentforce initiatives.</p>
+        </article>
       </div>
-      <p class="feature-credit"><a href="https://www.eso.org/public/images/eso0932a/">ESO / S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <div id="education" class="profile-column">
+        <h2>Education</h2>
+        <article>
+          <h3>University of Illinois Springfield</h3>
+          <p class="profile-role">B.S. Management Information Systems</p>
+        </article>
+        <article>
+          <h3>College of DuPage</h3>
+          <p class="profile-role">Associate in Arts, Computer Information Systems emphasis</p>
+          <p class="profile-meta">Transfer GPA: 3.75/4.00</p>
+        </article>
+      </div>
+    </section>
+    <section class="reading profile-skills" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical skills</h2>
+      <div class="skill-groups">
+        <div><h3>Business systems</h3><p>Salesforce CRM, SOQL, requirements analysis, UAT, process mapping, Agile/Scrum</p></div>
+        <div><h3>Data &amp; development</h3><p>SQL, Python, PostgreSQL, Excel, Microsoft Access, Git, HTML/CSS/JavaScript</p></div>
+      </div>
     </section>
     <section class="proof" id="case-studies" aria-labelledby="proof-title">
       <div class="proof-head">
-        <div><p class="work-kind">Business systems &amp; decision intelligence</p><h2 id="proof-title">Business systems case studies</h2></div>
-        <p>I used independent projects to investigate business problems, test rules and review exceptions. I used AI assistance for implementation, testing and documentation.</p>
+        <div><h2 id="proof-title">Business systems</h2></div>
+        <p>Independent case studies using public or simulated data. Implementation assistance and validation details are documented in the project repositories.</p>
       </div>
       <article class="proof-feature">
         <div class="proof-story">
@@ -64,28 +116,53 @@
         </div>
       </article>
       <div class="proof-pair">
-        <article><p class="work-kind">Decision intelligence · Synthetic data</p><h3>Operational Risk &amp; Readiness</h3><p>Separate urgency from readiness. Explainable scoring, sensitivity analysis, evidence states and a deterministic control decision trace.</p><div class="proof-links"><a href="#risk">Try the scoring model</a><a href="https://github.com/arni1596/operational-risk-intelligence">Source &amp; tests</a></div></article>
-        <article><p class="work-kind">Workflow automation · Mock calendar</p><h3>Policy-driven Calendar Orchestration</h3><p>Turn scheduling constraints into a reviewable recommendation with conflict filtering, dry-run previews and decision traces.</p><div class="proof-links"><a href="/projects/calendar/">Open interactive case study</a><a href="https://github.com/arni1596/agent-calendar-orchestration-poc">Python source</a></div></article>
+        <article><p class="work-kind">Decision intelligence · Synthetic data</p><h3>Operational Risk &amp; Readiness</h3><p>A scoring model that identifies operational risk and checks whether work is ready to proceed.</p><div class="proof-links"><a href="#risk">Try the scoring model</a><a href="https://github.com/arni1596/operational-risk-intelligence">Source &amp; tests</a></div></article>
+        <article><p class="work-kind">Workflow automation · Mock calendar</p><h3>Policy-driven Calendar Orchestration</h3><p>A Python scheduling prototype that checks business rules before recommending a meeting time.</p><div class="proof-links"><a href="/projects/calendar/">Open interactive case study</a><a href="https://github.com/arni1596/agent-calendar-orchestration-poc">Python source</a></div></article>
       </div>
     </section>
-    <section id="analytics" class="reading" aria-labelledby="analytics-title">
-      <h2 id="analytics-title">Business and analytics</h2>
-      <ul><li><a href="https://github.com/arni1596/bellhaven-crm-reconciliation">Bellhaven CRM Reconciliation</a><p>When ownership changes, merging the wrong accounts can move billing or receivables to the wrong record. I reviewed and approved 25 reconciliation decisions.</p><p>Use explicit matches where the evidence supports them. Send ambiguous records and ownership changes to human review. The runnable replay uses invented records.</p><p><a class="evidence-link" href="https://github.com/arni1596/bellhaven-crm-reconciliation#review-in-60-seconds" aria-label="View evidence for Bellhaven CRM Reconciliation">View evidence</a></p></li><li><a href="https://github.com/arni1596/quote-to-invoice-exception-intelligence">Quote-to-Invoice Exception Intelligence</a><p>I scoped a PostgreSQL and Excel simulation to trace mismatches from quotes to invoices. The 13 fictional orders yielded five confirmed exceptions and five review signals.</p><p>Investigate discrepancies before approving any billing change. The $77 confirmed difference is an absolute amount across three rules, with revenue impact undetermined.</p><p><a class="evidence-link" href="/projects/q2i-review/" aria-label="View evidence for Quote-to-Invoice Exception Intelligence">View evidence</a></p></li><li><a href="https://github.com/arni1596/revenue-customer-intelligence">Revenue &amp; Customer Intelligence</a><p>I chose to measure how exact-match rows in UCI Online Retail II affect net transaction value. PostgreSQL and Excel reconcile a £431,716.87 difference between treatments.</p><p>Keep both totals visible until source-level line identifiers can distinguish valid repeat purchases from duplicate records.</p><p><a class="evidence-link" href="https://github.com/arni1596/revenue-customer-intelligence" aria-label="View evidence for Revenue &amp; Customer Intelligence">View evidence</a></p></li><li><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">GTM Intelligence &amp; Funnel Diagnostics</a><p>I scoped a scenario for diagnosing a lead queue with 25% of normal seller capacity. A PostgreSQL replay of synthetic leads put 57.1% of the FIFO backlog with five sellers.</p><p>Review capacity and the oldest due work with those sellers. Intent prioritization improved aggregate SLA results while worsening breaches for low-intent leads.</p><p><a class="evidence-link" href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics" aria-label="View evidence for GTM Intelligence &amp; Funnel Diagnostics">View evidence</a></p></li><li><a href="https://github.com/arni1596/ai-quality-operational-reliability">AI Quality &amp; Operational Reliability</a><p>I scoped a release check against labeled synthetic messages and documented policies. Recall fell to 50% on a shifted batch.</p><p>Pause rollout and review missed cases before changing detection rules. The regression suite and monitoring report show what triggered the alert.</p><p><a class="evidence-link" href="https://github.com/arni1596/ai-quality-operational-reliability" aria-label="View evidence for AI Quality &amp; Operational Reliability">View evidence</a></p></li><li><a href="https://github.com/arni1596/operational-risk-intelligence">Operational Risk Intelligence</a><p>I chose to separate workflow urgency from release readiness. In the synthetic replay, missing owner assessments and stale evidence block readiness.</p><p>Use the score to prioritize work and require current evidence before a release decision. The example uses illustrative thresholds.</p><p><a class="evidence-link" href="https://github.com/arni1596/operational-risk-intelligence#reproduce-the-readiness-example" aria-label="View evidence for Operational Risk Intelligence">View evidence</a></p></li></ul>
+    <section class="selected analytics-gallery" id="analytics" aria-labelledby="analytics-title">
+      <h2 id="analytics-title">Data analytics</h2>
+      <div class="analytics-grid">
+        <article>
+          <a class="analytics-image" href="https://github.com/arni1596/revenue-customer-intelligence" aria-label="Open Revenue &amp; Customer Intelligence"><img src="https://raw.githubusercontent.com/arni1596/revenue-customer-intelligence/main/assets/study.svg" alt="Chart comparing net transaction value before and after exact-match deduplication" loading="lazy" decoding="async"></a>
+          <div class="analytics-description"><h3>Revenue &amp; Customer Intelligence</h3><p>Analyzed UCI Online Retail II with PostgreSQL and Excel. Compared the effects of duplicate-looking transaction records on reported net value.</p><div class="proof-links"><a href="https://github.com/arni1596/revenue-customer-intelligence">View project</a></div></div>
+        </article>
+        <article>
+          <a class="analytics-image" href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics" aria-label="Open GTM Intelligence &amp; Funnel Diagnostics"><img src="https://raw.githubusercontent.com/arni1596/gtm-intelligence-funnel-diagnostics/main/assets/study.svg" alt="Chart of simulated seller queues and capacity" loading="lazy" decoding="async"></a>
+          <div class="analytics-description"><h3>GTM Intelligence &amp; Funnel Diagnostics</h3><p>Modeled a 12,000-lead synthetic funnel to investigate seller capacity, backlog and response-time tradeoffs.</p><div class="proof-links"><a href="https://github.com/arni1596/gtm-intelligence-funnel-diagnostics">View project</a></div></div>
+        </article>
+        <article>
+          <a class="analytics-image" href="https://github.com/arni1596/ai-quality-operational-reliability" aria-label="Open AI Quality &amp; Operational Reliability"><img src="https://raw.githubusercontent.com/arni1596/ai-quality-operational-reliability/main/assets/study.svg" alt="Recall and release-gate chart from synthetic message evaluation" loading="lazy" decoding="async"></a>
+          <div class="analytics-description"><h3>AI Quality &amp; Operational Reliability</h3><p>Evaluated policy checks against synthetic business messages and identified missed cases that should block a release.</p><div class="proof-links"><a href="https://github.com/arni1596/ai-quality-operational-reliability">View project</a></div></div>
+        </article>
+        <article>
+          <div class="analytics-description"><h3>Quote-to-Invoice Exception Intelligence</h3><p>A fictional revenue operations case study tracing inconsistencies from quotes and orders through billing and invoices.</p><div class="proof-links"><a href="/projects/q2i-review/">Interactive review</a><a href="https://github.com/arni1596/quote-to-invoice-exception-intelligence">View project</a></div></div>
+        </article>
+      </div>
     </section>
     <section class="selected" id="work" aria-labelledby="work-title">
-      <h2 id="work-title">Creative and technical work</h2>
-      <ul class="work-list"><li><a href="/projects/parallax/"><span class="work-kind">Scientific visualization</span><span class="work-title">PARALLAX</span><span>Infrared observations with their sources, masks and limitations intact.</span></a></li><li><a href="/projects/ishani-os/"><span class="work-kind">Independent software</span><span class="work-title">Ishani OS</span><span>A local workspace for tasks, decisions and weekly reviews.</span></a></li><li><a href="/projects/calendar/"><span class="work-kind">Workflow automation</span><span class="work-title">Agent Calendar Orchestration</span><span>A browser-based demonstration of policy-driven scheduling.</span></a></li></ul>
-    </section>
-    <section class="more" aria-labelledby="exhibition-title">
-      <div><h2 id="exhibition-title">The exhibition</h2><p>Walk through Between Worlds, PARALLAX, Ishani OS and the Calendar dry run in the interactive studio.</p></div>
-      <a class="launch" href="/exhibition/">Enter the exhibition </a>
-    </section>
-    <section class="captures" aria-labelledby="worlds-title">
-      <div class="captures-copy">
-        <h2 id="worlds-title">Between Worlds</h2>
-        <p>Stills from the six environments: a simulated ocean, the Passage, and the Universe. </p>
-        <a href="/projects/between-worlds/">Open Between Worlds </a>
+      <h2 id="work-title">Creative &amp; technical work</h2>
+      <div class="creative-grid">
+        <a class="creative-project" href="/projects/parallax/">
+          <img src="/assets/m101.png" alt="Infrared astronomical image of M101" loading="lazy" decoding="async">
+          <div><h3>PARALLAX</h3><p>Scientific visualization of SPHEREx observations. I contributed to scientific validation and release integration.</p></div>
+        </a>
+        <a class="creative-project" href="/projects/ishani-os/">
+          <img src="/assets/ishani-os.png" alt="Screenshot of Ishani OS" loading="lazy" decoding="async">
+          <div><h3>Ishani OS</h3><p>A local workspace for tasks, decisions and weekly reviews.</p></div>
+        </a>
       </div>
+    </section>
+    <section class="feature-worlds" aria-labelledby="feature-title">
+      <img src="/assets/milky-way.jpg" width="1280" height="640" alt="A band of starlight across the Milky Way" decoding="async">
+      <div class="feature-copy">
+        <h2 id="feature-title">Between Worlds</h2>
+        <p>An interactive experience moving from a simulated ocean to astronomical imagery and a real-time mountain lake.</p>
+        <a href="/projects/between-worlds/">View project</a>
+      </div>
+      <p class="feature-credit"><a href="https://www.eso.org/public/images/eso0932a/">ESO / S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+    </section>
+    <section class="captures" aria-label="Scenes from Between Worlds">
       <div class="capture-grid">
         <figure>
           <a href="/projects/between-worlds/"><img src="/assets/between-worlds/surface.jpg" width="1200" height="800" alt="Moonlight across a simulated ocean in Between Worlds"></a>
@@ -101,6 +178,10 @@
         </figure>
       </div>
       <p class="capture-note">Astronomical imagery in these stills stays under the Between Worlds credits. The featured panorama is <a href="https://www.eso.org/public/images/eso0932a/">ESO / S. Brunier</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+    </section>
+    <section class="more" aria-labelledby="exhibition-title">
+      <div><h2 id="exhibition-title">The exhibition</h2><p>Walk through Between Worlds, PARALLAX, Ishani OS and the Calendar dry run in the interactive studio.</p></div>
+      <a class="launch" href="/exhibition/">Enter the exhibition </a>
     </section>
     <section class="risk" id="risk" aria-labelledby="risk-title">
       <div class="risk-copy">
@@ -121,20 +202,29 @@
         <p class="risk-advice" id="advice">Review ownership, blockers and escalation needs.</p>
       </form>
     </section>
-    <section id="conference-work" class="reading about" aria-labelledby="conference-title">
-      <h2 id="conference-title">Conference work</h2>
-      <div>
-        <p><a href="https://mwsug.org/2026/papers">When a Calendar Says Yes, Should the System?</a><br>MWSUG 2026, E-poster EP-111</p>
-        <p>A Python scheduling prototype that explains how a proposed meeting meets scheduling rules. <a href="/projects/calendar/">View project</a>.</p>
-      </div>
+    <section class="reading" id="conference-work" aria-labelledby="conference-title">
+      <h2 id="conference-title">Science &amp; conferences</h2>
+      <ul class="credential-list">
+        <li><h3>Argonne National Laboratory</h3><p class="profile-role">Intro to High Performance Computing Bootcamp</p><p><a href="https://intro-hpc-bootcamp.alcf.anl.gov/program/people/ishani-talukder">Participant profile</a></p></li>
+        <li><h3>MWSUG 2026</h3><p class="profile-role">Student scholarship recipient &amp; e-poster author</p><p><a href="https://mwsug.org/2026/papers">When a Calendar Says Yes, Should the System?</a> (EP-111)</p><p><a href="/projects/calendar/">View scheduling project</a></p></li>
+      </ul>
     </section>
-    <section id="about" class="reading about" aria-labelledby="about-title">
-      <h2 id="about-title">About me</h2>
-      <div>
-        <p>My interest in technology started with engineering classes through Project Lead The Way. I loved being able to take an idea and actually build something from it. Today, I work in business analysis at Salesforce, where I have become especially interested in how technology can make complicated processes easier for people to work with.</p>
-        <p>Outside of work, I love digital art and have always enjoyed making things of my own. I started building Between Worlds because I wanted to create a place on the internet that felt worth exploring, even without a particular destination in mind.</p>
-        <p id="education">I study Management Information Systems at the University of Illinois Springfield and completed my associate degree at College of DuPage. I also participated in <a href="https://intro-hpc-bootcamp.alcf.anl.gov/program/people/ishani-talukder">Argonne's Intro to High Performance Computing program</a>.</p>
-      </div>
+    <section class="reading" id="certifications" aria-labelledby="certifications-title">
+      <h2 id="certifications-title">Certifications &amp; training</h2>
+      <div><ul class="cert-grid">
+        <li><h3>Microsoft Office Specialist: Access Expert</h3><p>Microsoft · <a href="https://www.credly.com/badges/55a52f5f-bc95-4291-81ee-27ec6ab57f80/linked_in_profile">View credential</a></p></li>
+        <li><h3>Microsoft Office Specialist: Excel Associate</h3><p>Microsoft · <a href="https://www.credly.com/badges/d13bc8a5-d3c9-423e-bf34-de7ca16ef32c/linked_in_profile">View credential</a></p></li>
+        <li><h3>Professional Scrum Master I</h3><p>Scrum.org</p></li>
+        <li><h3>Certified ScrumMaster</h3><p>Scrum Alliance</p></li>
+        <li><h3>Google Project Management Certificate</h3><p>Google</p></li>
+        <li><h3>Google Business Intelligence Certificate</h3><p>Google</p></li>
+        <li><h3>Google Data Analytics Certificate</h3><p>Google</p></li>
+        <li><h3>Agentblazer Champion</h3><p>Salesforce Trailhead</p></li>
+      </ul><p class="cert-link"><a href="https://www.linkedin.com/in/ishani-talukder-3b555a207/details/certifications/">View all certifications on LinkedIn</a></p></div>
+    </section>
+    <section class="reading about" id="interests" aria-labelledby="interests-title">
+      <h2 id="interests-title">Interests</h2>
+      <div><p>Outside of work, I enjoy anime, digital art and interior design. I explore those interests through interactive projects like <a href="/projects/between-worlds/">Between Worlds</a>.</p></div>
     </section>
   </main>
   <footer id="contact" class="footer page-width">
