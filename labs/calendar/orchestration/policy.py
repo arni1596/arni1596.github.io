@@ -5,10 +5,6 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class SchedulingPolicy:
-    """
-    Policy is separate from execution on purpose.
-    This is how you keep orchestration deterministic and explainable.
-    """
     timezone: str
     work_start_hour: int
     work_end_hour: int

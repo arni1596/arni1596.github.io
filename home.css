@@ -140,7 +140,6 @@ h1 em { display: block; color: var(--accent); }
   .bar span { transition: none; }
 }
 
-/* Recruiting evidence: scoped to the case-study section, preserves original exhibition. */
 .proof { padding-block: clamp(2.25rem,5vw,4.25rem); border-bottom: 1px solid var(--line); }
 .proof-head { display:grid; grid-template-columns: 1.1fr .9fr; gap:2rem; align-items:end; margin-bottom:1.5rem; }
 .proof-head h2 { margin-top:.6rem; }
@@ -170,8 +169,6 @@ h1 em { display: block; color: var(--accent); }
 @media(max-width:760px) { .proof-head,.proof-feature,.proof-pair { grid-template-columns:1fr; } .proof-head { gap:.75rem; } .proof-pair article {padding:1.2rem 0;} .proof-pair article+article { border-left:0; border-top:1px solid var(--line); } .proof-story h3 br { display:none; } }
 @media(max-width:380px) { .proof-evidence {grid-template-columns:1fr;} }
 
-/* Ink-and-paper studio direction. The grid echoes the project's scientific
-   observation plates; text and actual project imagery remain unaltered. */
 :root {
   color-scheme: dark;
   background:#181c1d;
@@ -234,7 +231,6 @@ h1 em { color:#d3a07b; }
 }
 
 
-/* Independent creative studio — charcoal / periwinkle */
 :root {
   --ink:#f4f3f7; --paper:#17171c; --field:#292932; --deep:#202027;
   --accent:#b6a6ff; --gold:#b6a6ff; --line:#45454f;
@@ -286,7 +282,6 @@ h1 em { display:block; color:inherit; }
 }
 
 
-/* Plain language and restrained typography. */
 .intro::before,.proof-pair article::before,.work-list a::before { content:none; }
 .signature { text-transform:none; letter-spacing:-.035em; }
 .work-kind,.proof-kicker { text-transform:none; letter-spacing:0; font-size:.85rem; }

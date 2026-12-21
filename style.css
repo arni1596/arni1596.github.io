@@ -177,7 +177,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
 #exhibit-room { border: 0; padding: 0; background: transparent; text-decoration: underline; text-underline-offset: .24em; font-size: .88rem; white-space: nowrap; }
 @media(max-width:700px) { #exhibit-room { font-size: .76rem; } }
 
-/* Exhibition palette extends the existing Hamish layouts into the studio. */
 .studio-case {
   --paper: #24232a;
   --ink: #f1e5d6;
@@ -213,7 +212,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .exhibition-view { --room-h: clamp(280px, 43vh, 410px); }
 }
 
-/* The complete project tools stay below the exhibit's visual focus. */
 .project-lab { flex-basis: 100%; width: 100%; margin-top: 1rem; }
 .project-lab > a { margin-left: 1rem; }
 .project-lab button, .production-workstation button, .production-workstation select {
@@ -237,7 +235,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5
   .project-lab > a { display: inline-block; margin: .5rem 0 .2rem .75rem; }
   .production-workstation table { font-size: .82rem; }
 }
-/* Exhibition surfaces and printed analysis share a small set of ink tones. */
 .spatial-home, .studio-case {
   --midnight: #17243a;
   --ocean: #536b80;

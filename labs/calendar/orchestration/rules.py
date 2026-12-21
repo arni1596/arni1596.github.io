@@ -15,10 +15,6 @@ def overlaps(a_start: datetime, a_end: datetime, b_start: datetime, b_end: datet
 def generate_candidate_slots(
     now: datetime, window_start: datetime, window_end: datetime, policy: SchedulingPolicy
 ) -> List[Tuple[datetime, datetime, str]]:
-    """
-    Generate candidate slots that satisfy policy constraints.
-    Each candidate includes a qualification reason (for audit/debug).
-    """
     local_tz = tz.gettz(policy.timezone)
     if not local_tz:
         raise ValueError(f"Invalid timezone: {policy.timezone}")
@@ -34,7 +30,7 @@ def generate_candidate_slots(
     while cursor < window_end:
         local = cursor.astimezone(local_tz)
 
-        if local.weekday() < 5:  # Mon–Fri only
+        if local.weekday() < 5:
             in_work = policy.work_start_hour <= local.hour < policy.work_end_hour
             in_lunch = policy.avoid_lunch_start <= local.hour < policy.avoid_lunch_end
 
@@ -52,11 +48,6 @@ def filter_conflicts(
     candidates: List[Tuple[datetime, datetime, str]],
     busy_blocks: List[Tuple[datetime, datetime]],
 ) -> Tuple[List[Tuple[datetime, datetime, str]], List[str]]:
-    """
-    Returns:
-      - kept candidates
-      - rejected reason summaries (non-sensitive)
-    """
     kept: List[Tuple[datetime, datetime, str]] = []
     rejected: List[str] = []
 
