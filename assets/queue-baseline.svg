@@ -36,5 +36,5 @@
   <text x="500" y="634" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 8</text>
   <rect x="660" y="612" width="318.02" height="28" fill="#c9c7d0"/>
   <text x="988.02" y="632" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">112</text>
-  <text x="48" y="710" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill-opacity="0.72">Sources outputs/scenario_summary.csv (025_fifo) and outputs/seller_capacity.csv · Synthetic leads, not a Salesforce measurement</text>
+  <text x="48" y="710" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill-opacity="0.72">Sources outputs/scenario_summary.csv (025_fifo) and outputs/seller_capacity.csv · Synthetic leads</text>
 </svg>

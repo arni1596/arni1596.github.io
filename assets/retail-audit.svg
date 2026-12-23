@@ -31,5 +31,5 @@
   <rect x="820" y="588" width="14" height="14" fill="#55545d"/>
   <rect x="820" y="588" width="14" height="14" fill="none" stroke="#bdbbc5" stroke-opacity="0.35"/>
   <text x="844" y="601" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Returns  £1,527,041.43</text>
-  <text x="48" y="668" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill-opacity="0.72">Source outputs/reconciliation.csv · 2009-12-01 to 2011-12-09 · Public UCI data, not Salesforce</text>
+  <text x="48" y="668" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill-opacity="0.72">Source outputs/reconciliation.csv · 2009-12-01 to 2011-12-09 · Public UCI data</text>
 </svg>
