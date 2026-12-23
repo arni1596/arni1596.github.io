@@ -19,9 +19,9 @@ Anime, digital art, and interior design shaped the way I composed Between Worlds
 
 ## Analytics projects
 
-- [Revenue & Customer Intelligence](https://github.com/arni1596/revenue-customer-intelligence) · PostgreSQL and Excel analysis of UCI Online Retail II. Net transaction value is £19.45 million, and exact-match deduplication lowers it by £431,716.87. The report keeps both treatments.
-- [GTM Intelligence & Funnel Diagnostics](https://github.com/arni1596/gtm-intelligence-funnel-diagnostics) · 12,000 synthetic leads, not a Salesforce measurement. At 25% capacity, 1,195 stay open, and 57.1% of that backlog sits in five seller queues.
-- [AI Quality & Operational Reliability](https://github.com/arni1596/ai-quality-operational-reliability) · Synthetic messages. Recall falls from 71.4% in holdout to 50% in monitoring. Both miss the 85% rollout gate.
+- [Revenue & Customer Intelligence](https://github.com/arni1596/retail-revenue-audit) · PostgreSQL and Excel analysis of UCI Online Retail II. Net transaction value is £19.45 million, and exact-match deduplication lowers it by £431,716.87. The report keeps both treatments.
+- [GTM Intelligence & Funnel Diagnostics](https://github.com/arni1596/sales-queue-simulator) · 12,000 synthetic leads, not a Salesforce measurement. At 25% capacity, 1,195 stay open, and 57.1% of that backlog sits in five seller queues.
+- [AI Quality & Operational Reliability](https://github.com/arni1596/message-policy-tests) · Synthetic messages. Recall falls from 71.4% in holdout to 50% in monitoring. Both miss the 85% rollout gate.
 
 ## Credentials
 

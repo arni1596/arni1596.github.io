@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="748" viewBox="0 0 1200 748" role="img">
+  <title>At 25% FIFO capacity, 1,195 synthetic leads remain open</title>
+  <desc>12,000 synthetic leads. At 25% FIFO capacity, 1,195 leads remain open and five seller queues hold 682 of them, 57.1% of that backlog.</desc>
+  <rect width="1200" height="748" fill="#17171b"/>
+  <text x="48" y="52" fill="#bdbbc5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="1.8">SALES QUEUE SIMULATOR</text>
+  <text x="1152" y="52" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end" fill-opacity="0.72">12,000 SYNTHETIC LEADS</text>
+  <line x1="48" y1="72" x2="1152" y2="72" stroke="#c9c7d0" stroke-width="1.5"/>
+  <text x="48" y="132" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="48" font-weight="600" text-anchor="start">1,195 leads remain open</text>
+  <text x="48" y="176" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start">At 25% FIFO capacity, five seller queues hold 57.1% of that backlog.</text>
+  <rect x="48" y="214" width="380" height="456" fill="#24242b"/>
+  <text x="76" y="262" fill="#bdbbc5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="1.4">25% FIFO CAPACITY</text>
+  <text x="76" y="340" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="600" text-anchor="start">1,195</text>
+  <text x="76" y="384" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">open leads</text>
+  <line x1="76" y1="416" x2="380" y2="416" stroke="#f4f3f7" stroke-opacity="0.28"/>
+  <text x="76" y="462" fill="#bdbbc5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="600" text-anchor="start">57.1%</text>
+  <text x="76" y="500" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">682 of 1,195 open leads</text>
+  <text x="76" y="536" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" fill-opacity="0.82">in five of 30 seller queues</text>
+  <text x="500" y="250" fill="#bdbbc5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="1.2">FIVE QUEUES AND THE REST</text>
+  <rect x="500" y="272" width="365.26" height="36" fill="#c9c7d0"/>
+  <rect x="865.26" y="272" width="274.74" height="36" fill="#55545d" stroke="#c9c7d0" stroke-width="1.5"/>
+  <text x="500" y="336" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Five queues · 682</text>
+  <text x="1140" y="336" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">Other queues · 513</text>
+  <text x="500" y="390" fill="#bdbbc5" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="1.2">ENDING BACKLOG IN THE FIVE QUEUES</text>
+  <text x="500" y="442" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 15</text>
+  <rect x="660" y="420" width="460.00" height="28" fill="#c9c7d0"/>
+  <text x="1130.00" y="440" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">162</text>
+  <text x="500" y="490" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 28</text>
+  <rect x="660" y="468" width="425.93" height="28" fill="#c9c7d0"/>
+  <text x="1095.93" y="488" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">150</text>
+  <text x="500" y="538" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 29</text>
+  <rect x="660" y="516" width="391.85" height="28" fill="#c9c7d0"/>
+  <text x="1061.85" y="536" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">138</text>
+  <text x="500" y="586" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 26</text>
+  <rect x="660" y="564" width="340.74" height="28" fill="#c9c7d0"/>
+  <text x="1010.74" y="584" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">120</text>
+  <text x="500" y="634" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Seller 8</text>
+  <rect x="660" y="612" width="318.02" height="28" fill="#c9c7d0"/>
+  <text x="988.02" y="632" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">112</text>
+  <text x="48" y="710" fill="#f4f3f7" font-family="'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" fill-opacity="0.72">Sources outputs/scenario_summary.csv (025_fifo) and outputs/seller_capacity.csv · Synthetic leads</text>
+</svg>
