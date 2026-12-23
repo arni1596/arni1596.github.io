@@ -4,7 +4,7 @@ I got interested in engineering through Project Lead The Way. I still like figur
 
 At Salesforce, I help clarify requirements, investigate CRM data with SOQL and Excel, and support user acceptance testing. I work with business and engineering teams to follow up on issues and explore how AI can assist sales operations.
 
-I studied at College of DuPage and was admitted to the University of Illinois Springfield’s B.S. in Management Information Systems program for spring 2027. I also participated in [Argonne’s Intro to HPC bootcamp](https://intro-hpc-bootcamp.alcf.anl.gov/program/people/ishani-talukder).
+I studied at College of DuPage. My academic focus is Management Information Systems at the University of Illinois Springfield. I also participated in [Argonne’s Intro to HPC bootcamp](https://intro-hpc-bootcamp.alcf.anl.gov/program/people/ishani-talukder).
 
 <img src="assets/milky-way.jpg" width="780" alt="Milky Way panorama by ESO and S. Brunier">
 
