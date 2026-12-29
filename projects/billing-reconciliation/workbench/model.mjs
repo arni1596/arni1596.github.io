@@ -77,15 +77,25 @@ export function enterprise(size=50000,seed=42){
   return Array.from({length:size},(_,i)=>{const draw=next();return draw%1000<25?injected(i,kinds[next()%kinds.length],seed):base(i,seed);});
 }
 export function stress(){
-  // Held-out hand-authored adversarial records; labels are not used by the detector.
-  const a=fixture().map(r=>({...r, id:'S-'+r.id}));
-  a[1].effective='2028-02-15';a[1].periodStart='2028-02-01';a[1].periodEnd='2028-03-01';a[1].basis='ACT/366';a[1].scheduled=prorate(a[1].annual,a[1].effective,a[1].periodEnd,a[1].basis).cents;a[1].posted=a[1].scheduled-1;
-  a[5].usage=10500; // exact grace boundary
-  a[6].qty=2;a[6].scheduled=a[6].posted=16000;
-  a.push({...base(90),id:'S-CREDIT-PARTIAL',creditIssued:1000,creditApplied:999,label:'CREDIT'});
-  a.push({...base(91),id:'S-VALID-ROUNDING',rounding:true,label:null});
-  a.push({...base(92),id:'S-AMBIGUOUS',approved:false,posted:0,label:'EVIDENCE'});
-  return a;
+  // Explicit holdout inputs and labels, independent of the scale generator's injected cases.
+  const row=(i,patch)=>({...base(100+i),id:'S-'+String(i).padStart(3,'0'),...patch});
+  return [
+    row(1,{model:'proration',annual:3660000,effective:'2028-02-15',periodStart:'2028-02-01',periodEnd:'2028-03-01',basis:'ACT/366',scheduled:150000,posted:149999,label:'PRORATION'}),
+    row(2,{model:'proration',annual:3600000,effective:'2027-01-30',periodStart:'2027-01-01',periodEnd:'2027-02-28',basis:'30E/360',scheduled:280000,posted:280000}),
+    row(3,{model:'usage',committed:10000,usage:10500,graceBps:500,unitRate:12,scheduled:0,posted:0}),
+    row(4,{model:'usage',committed:10000,usage:10501,graceBps:500,unitRate:12,scheduled:0,posted:0,label:'USAGE'}),
+    row(5,{priorRef:'EXPANSION-5',priorPosted:500000,rate:500000,scheduled:500000,posted:500000}),
+    row(6,{chargeRef:'DUP-6',priorRef:'DUP-6',priorPosted:500000,rate:500000,scheduled:500000,posted:500000,label:'DUPLICATE'}),
+    row(7,{model:'ramp',rate:11000,qty:2,scheduled:16000,posted:16000,label:'RAMP'}),
+    row(8,{creditIssued:1000,creditApplied:999,label:'CREDIT'}),
+    row(9,{rounding:true,rate:10000,scheduled:10000,posted:10001,label:'ROUNDING'}),
+    row(10,{approved:false,posted:0,label:'EVIDENCE'}),
+    row(11,{chargeRef:'',label:'EVIDENCE'}),
+    row(12,{unpaid:10000,label:'RECEIVABLE'}),
+    row(13,{expectedFrequency:'quarterly',scheduleFrequency:'monthly',label:'FREQUENCY'}),
+    row(14,{quoteAmount:15000,orderAmount:14000,label:'ORDER'}),
+    row(15,{model:'ramp',rate:11000,qty:2,scheduled:16000,posted:22000,label:'RAMP'})
+  ];
 }
 export function expected(r){
   if(r.model==='proration')return prorate(r.annual,r.effective,r.periodEnd,r.basis).cents;
