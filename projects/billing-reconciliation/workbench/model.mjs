@@ -66,8 +66,8 @@ export function fixture(){
   rows[0].orderAmount=rows[0].quoteAmount+2500;
   rows[1].posted=rows[1].scheduled+1000;
   rows[2].usage=10850; // 350 billable units × $0.12 = $42
-  rows[3].rate=rows[3].scheduled=rows[3].posted=rows[3].priorPosted=500000;
-  rows[4].rate=rows[4].scheduled=rows[4].posted=rows[4].priorPosted=500000;
+  rows[3].quoteAmount=rows[3].orderAmount=rows[3].rate=rows[3].scheduled=rows[3].posted=rows[3].priorPosted=500000;
+  rows[4].quoteAmount=rows[4].orderAmount=rows[4].rate=rows[4].scheduled=rows[4].posted=rows[4].priorPosted=500000;
   return rows;
 }
 export function enterprise(size=50000,seed=42){
