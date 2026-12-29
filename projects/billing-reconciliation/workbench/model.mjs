@@ -1,5 +1,5 @@
 // Financial amounts are integer cents. All records and workflow events are fictional.
-export const VERSION = 'workbench-v1';
+export const VERSION = 'workbench-v2';
 export const TYPES = {
   PRORATION: ['Amendment proration','Billing Ops','Billing discrepancy'],
   DUPLICATE: ['Repeated charge reference','Billing Ops','Billing discrepancy'],
@@ -134,29 +134,30 @@ export function evaluate(rows){
   return {tp,fp,fn,tn,precision:tp/(tp+fp)||0,recall:tp/(tp+fn)||0};
 }
 export const actions={PRORATION:['Credit memo','Catch-up invoice'],DUPLICATE:['Credit memo','Validate distinct lineage'],RAMP:['Credit memo','Catch-up invoice'],USAGE:['Credit memo','Catch-up invoice'],CREDIT:['Apply open credit'],ROUNDING:['Credit memo','Catch-up invoice','Policy write-off'],EVIDENCE:['Supply source evidence'],RECEIVABLE:['Record payment'],FREQUENCY:['Correct schedule frequency'],ORDER:['Correct order amount']};
-export function newWorkflow(c){return {caseId:c.id,status:'Detected',events:[],proposal:null,applied:[],residual:c.variance};}
+export function newWorkflow(c){return {caseId:c.id,status:'Detected',phase:'detected',events:[],proposal:null,proposals:[],applied:[],residual:c.variance};}
 function event(w,type,detail){return {...w,events:[...w.events,{seq:w.events.length+1,type,detail,at:new Date().toISOString()}]};}
-export function investigate(w){if(w.status!=='Detected')throw Error('Already investigated');return event({...w,status:'Investigating'},'investigated','Evidence reviewed');}
-export function propose(w,c,{action,amount=0,note,owner,reference='',threshold=500,approval=''}) {
-  if(!['Investigating','Pending Verification'].includes(w.status)||!actions[c.rule]?.includes(action)||!note?.trim()||!owner?.trim()||!money(amount)||!money(threshold)||threshold<0)throw Error('Invalid proposal');
+export function investigate(w){if(w.status!=='Detected')throw Error('Already investigated');return event({...w,status:'Investigating',phase:'investigating'},'investigated','Evidence reviewed');}
+export function propose(w,c,{action,amount=0,note,owner,reference='',threshold=500,approval='',reasonCode='OTHER'}) {
+  if(!['investigating','checked'].includes(w.phase)||w.status==='Verified Closed'||!actions[c.rule]?.includes(action)||!note?.trim()||!reasonCode?.trim()||!owner?.trim()||!money(amount)||!money(threshold)||threshold<0)throw Error('Invalid proposal');
   if(action==='Policy write-off'&&(!approval.trim()||Math.abs(amount)>threshold||Math.abs(w.residual??Infinity)>threshold))throw Error('Write-off requires policy approval, within threshold');
   if(['Credit memo','Policy write-off'].includes(action)&&amount>=0||action==='Catch-up invoice'&&amount<=0||['Apply open credit','Record payment'].includes(action)&&amount<=0)throw Error('Invalid adjustment direction');
   if(['Validate distinct lineage','Supply source evidence','Correct schedule frequency','Correct scheduled rate','Correct order amount'].includes(action)&&!reference.trim())throw Error('Source reference required');
-  return event({...w,status:'Resolution Proposed',proposal:{action,amount,note,owner,reference,threshold,approval}},'proposed',action);
+  const proposal={action,amount,note,reasonCode,owner,reference,threshold,approval};
+  return event({...w,status:'Pending Verification',phase:'proposed',proposal,proposals:[...w.proposals,proposal]},'proposed',action+' · '+reasonCode);
 }
-export function approve(w){if(w.status!=='Resolution Proposed')throw Error('No proposal');return event({...w,status:'Approved'},'approved','Explicit simulated approval');}
-export function apply(w){if(w.status!=='Approved')throw Error('Approval required');return event({...w,status:'Pending Verification',applied:[...w.applied,{...w.proposal}]},'applied','Simulated append-only adjustment');}
+export function approve(w){if(w.phase!=='proposed')throw Error('No proposal');return event({...w,phase:'approved'},'approved','Explicit simulated approval');}
+export function apply(w){if(w.phase!=='approved')throw Error('Approval required');return event({...w,status:'Pending Verification',phase:'applied',applied:[...w.applied,{...w.proposal}]},'applied','Simulated append-only adjustment');}
 export function verify(w,c,r){
-  if(w.status!=='Pending Verification')throw Error('No applied adjustment');
+  if(w.status!=='Pending Verification'||w.phase!=='applied')throw Error('No applied adjustment');
   const a=w.applied;let residual=c.variance,ok=false;
-  if(c.rule==='FREQUENCY')ok=a.some(p=>p.action==='Correct schedule frequency'&&p.reference===r.expectedFrequency);
+  if(c.rule==='FREQUENCY'){ok=a.some(p=>p.action==='Correct schedule frequency'&&p.reference===r.expectedFrequency);if(ok)residual=0;}
   else if(c.rule==='ORDER'){residual=c.variance-a.filter(p=>p.action==='Correct order amount'&&p.reference===r.contract).reduce((n,p)=>n+p.amount,0);ok=residual===0;}
-  else if(c.rule==='EVIDENCE')ok=a.some(p=>p.action==='Supply source evidence'&&p.reference===r.contract);
+  else if(c.rule==='EVIDENCE'){ok=a.some(p=>p.action==='Supply source evidence'&&p.reference===r.contract);if(ok)residual=0;}
   else if(c.rule==='DUPLICATE'&&a.some(p=>p.action==='Validate distinct lineage'&&p.reference==='AMD-'+r.id&&r.priorRef!==r.chargeRef)){ok=true;residual=0;}
   else if(c.rule==='CREDIT'){residual=c.variance+a.filter(p=>p.action==='Apply open credit').reduce((n,p)=>n+p.amount,0);ok=residual===0;}
   else if(c.rule==='RECEIVABLE'){residual=c.variance-a.filter(p=>p.action==='Record payment').reduce((n,p)=>n+p.amount,0);ok=residual===0;}
   else if(residual!==null){residual+=a.filter(p=>['Credit memo','Catch-up invoice','Policy write-off'].includes(p.action)).reduce((n,p)=>n+p.amount,0);ok=residual===0&&!(c.rule==='RAMP'&&r.scheduled!==c.expected); }
-  return event({...w,status:ok?'Verified Closed':'Pending Verification',residual},'verified',ok?'Rule satisfied':'Residual or source control still outstanding');
+  return event({...w,status:ok?'Verified Closed':'Pending Verification',phase:ok?'closed':'checked',residual},'verified',ok?'Rule satisfied':'Residual or source control still outstanding');
 }
 // Ramped billing needs both corrected schedule and financial adjustment.
 export function verifyCase(w,c,r){
@@ -165,3 +166,20 @@ export function verifyCase(w,c,r){
   return verify(w,c,fixed?{...r,scheduled:c.expected}:r);
 }
 actions.RAMP.push('Correct scheduled rate');
+
+// An operational tally, not recovered revenue: net and magnitude are computed from
+// the individual rule residuals; unquantified controls remain explicitly separate.
+export function controlTieOut(cases, workflows){
+  const all={count:0,net:0,absolute:0,unquantified:0,closed:0,closedMagnitude:0};
+  const categories={};for(const c of cases){
+    const w=workflows.get(c.id);if(!w)throw Error('Missing workflow for '+c.id);
+    const group=categories[c.category]??={count:0,net:0,absolute:0,unquantified:0,closed:0,closedMagnitude:0};
+    for(const bucket of [all,group]){
+      bucket.count++;
+      if(w.status==='Verified Closed'){bucket.closed++;bucket.closedMagnitude+=Math.abs(c.variance??0);}
+      else if(w.residual===null)bucket.unquantified++;
+      else{bucket.net+=w.residual;bucket.absolute+=Math.abs(w.residual);}
+    }
+  }
+  return {all,categories};
+}

@@ -1,12 +1,355 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Billing Exception Workbench | Ishani Talukder</title><link rel="stylesheet" href="./workbench.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Billing Exception Workbench | Ishani Talukder</title><link rel="icon" href="data:,"><style>:root{font:14px/1.45 Arial,Helvetica,sans-serif;color:#20282e;background:#f5f6f7;--line:#d4dbe0;--muted:#53636d;--accent:#174c56;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}body{margin:0}.top{min-height:48px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 max(24px,calc((100vw - 1500px)/2));gap:12px}.top a:first-child{font-weight:bold;color:#20282e}a{color:var(--accent);text-underline-offset:3px}main{max-width:1550px;margin:auto;padding:24px 24px 40px}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px}.heading-note{color:var(--muted);font-size:13px}.eyebrow{text-transform:uppercase;font-size:10px;font-weight:bold;letter-spacing:.09em;color:var(--muted);margin:0}h1{font-size:30px;letter-spacing:-.7px;line-height:1.15;margin:4px 0 16px}h2{font-size:18px;letter-spacing:-.25px;margin:0 0 4px}h3{font-size:14px;margin:0 0 7px}p{margin:4px 0 9px}.muted,small{color:var(--muted)}label{display:flex;flex-direction:column;font-size:12px;font-weight:600;gap:4px;color:#35444b;min-width:0}input,select,textarea,button{font:inherit;border:1px solid #b9c3c8;border-radius:4px;padding:7px 9px;background:#fff;color:#20282e;min-width:0}button{cursor:pointer;font-weight:600}button:hover{border-color:var(--accent);background:#f0f5f5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #66aab3;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover{background:#103b43;color:white}.toolbar{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.mode{width:240px;max-width:100%}.mode select{width:100%}.scenario-buttons{display:flex;flex-wrap:wrap;gap:6px;flex:1}.scenario-buttons button{font-size:12px}.scenario-buttons button[aria-pressed=true]{background:#e2eded;border-color:var(--accent);color:var(--accent)}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 8px}.metric,.panel,.evidence-card{border:1px solid var(--line);background:white;padding:12px;border-radius:5px;min-width:0}.metric span,.metric small{display:block;font-size:11px;color:var(--muted)}.metric strong{display:block;font:650 21px/1.3 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.5px;overflow-wrap:anywhere;margin:4px 0}.subline{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;flex-wrap:wrap}.tabs{display:flex;border-bottom:1px solid var(--line);gap:2px;margin:12px 0;overflow:auto;min-width:0;max-width:100%}.tabs button{border:0;border-radius:0;white-space:nowrap;background:transparent;padding:10px 12px;color:var(--muted);border-bottom:3px solid transparent}.tabs button[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}.workspace{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;align-items:start}.workspace>*{min-width:0}.sectionheader{display:flex;align-items:end;gap:10px;margin:0 0 9px}.sectionheader>div{flex:1}.sectionheader p{margin:0;color:var(--muted);font-size:12px}.sectionheader input{max-width:100%;width:100%}.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 10px}.chip{text-align:left;padding:6px 8px;font-size:11px;line-height:1.3;min-width:0;overflow-wrap:anywhere}.chip-meta{display:block;font:11px/1.4 var(--mono);color:var(--muted);margin-top:4px}.chip[aria-pressed=true]{border-color:var(--accent);background:#e6efef;color:#103b43}.tablewrap{border:1px solid var(--line);border-radius:5px;overflow:auto;background:#fff;max-width:100%}table{border-collapse:collapse;width:100%;font-size:12px;text-align:left;font-variant-numeric:tabular-nums}th{background:#edf0f1;color:#3b4b54;font-size:10px;text-transform:uppercase;letter-spacing:.035em;white-space:nowrap}td,th{padding:10px 8px;border-bottom:1px solid #e1e5e7;vertical-align:top}td button{padding:0;border:0;background:none;color:var(--accent);text-align:left;font-size:12px;text-decoration:underline;text-underline-offset:3px}td small{display:block;font-size:10px;margin-top:3px}.selected{background:#e7f0ef}.numeric{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}.negative{color:#9c3030}.positive{color:#87531a}.pill{display:inline-block;border:1px solid #cbd4d5;border-radius:3px;padding:2px 5px;font-size:11px;color:#35494b;background:#f4f7f6}.closed{background:#e4f1e7;color:#255e39;border-color:#afceb6}.pagination{display:flex;justify-content:space-between;align-items:center;margin:8px 0;color:var(--muted);font-size:12px}.panel{margin-bottom:10px;max-width:100%}.section-head{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:8px}.section-head .pill{white-space:normal;text-align:right;flex-shrink:0;max-width:40%}.section-head h2{margin:4px 0}.section-head p{margin-bottom:0}.facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;margin:8px 0;font-size:12px}.facts dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.facts dt{color:var(--muted)}.evidence-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:8px 0}.evidence-card{padding:8px}.evidence-card h3{border-bottom:1px solid var(--line);padding-bottom:5px;font-size:11px;line-height:1.25}.evidence-card h3 span{color:var(--accent);font-family:var(--mono)}.evidence-card .facts{grid-template-columns:1fr;gap:0;font-size:11px}.evidence-card .facts dd{text-align:left;margin:0 0 5px}.calculation{padding:8px 0}.formula{background:#edf2f3;padding:8px;border:1px solid var(--line);font-family:var(--mono);font-size:12px;overflow-wrap:anywhere}.comparison{background:#f4f7f7;padding:8px;border:1px solid var(--line);border-radius:4px;margin-bottom:8px}.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}.inputs input,.inputs select,.inputs textarea{width:100%}.inputs textarea{resize:vertical}.events{max-height:180px;overflow:auto;padding-left:20px}.events li{margin:6px 0;font-size:12px;overflow-wrap:anywhere}.history{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.history summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:12px}.proposal-summary{background:#f4f7f7;padding:8px;border-left:2px solid var(--accent)}.proposal-summary p{margin:3px 0}.error{color:#982b2b;font-weight:bold}.error:empty{display:none}footer{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:1050px){.workspace{grid-template-columns:minmax(0,1fr)}.inspector{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){main{padding:16px 12px}.top{padding:0 12px}.heading-note{display:none}.toolbar,.sectionheader{align-items:stretch;flex-direction:column}.mode{width:100%}.inspector{display:block}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-buttons button{flex:1 1 auto}.evidence-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.metric strong{font-size:17px}.tabs button{padding:9px 7px}.inputs{grid-template-columns:1fr}.sectionheader input{width:100%}.top a{overflow-wrap:anywhere}}
+</style></head>
 <body><header class="top"><a href="https://arni1596.github.io/">Ishani Talukder</a><a href="https://github.com/arni1596/billing-reconciliation">Source &amp; reproducibility</a></header>
-<main><div class="heading"><div><p class="eyebrow">Revenue operations / independent case study</p><h1>Billing Exception Workbench</h1><p>Compare approved commercial terms with billing evidence, propose a correction, and verify the outcome.</p></div><div class="mode"><label for="mode">Dataset</label><select id="mode"><option value="fixture">Expanded validation fixture</option><option value="enterprise">Enterprise simulation · 50,000 records</option><option value="stress">Independent synthetic stress fixture</option></select><small>Fictional USD records · No real financial writes</small></div></div>
-<div class="notice" id="status" role="status"></div>
+<main><div class="heading"><div><p class="eyebrow">Revenue operations</p><h1>Billing Exception Workbench</h1></div><p class="heading-note">Quote-to-invoice review</p></div>
+<div class="toolbar"><label class="mode" for="mode">Dataset<select id="mode"><option value="fixture">Validation Baseline</option><option value="enterprise">Enterprise Batch · 50k Lines</option><option value="stress">Stress Test</option></select></label><div class="scenario-buttons" aria-label="Scenario shortcuts"><button data-scenario="proration">1. Mid-Term Proration Break</button><button data-scenario="duplicate">2. Valid Co-Term vs. Duplicate Trap</button><button data-scenario="credit">3. Unapplied Credit Memo</button></div></div>
+<div id="summary" class="metrics tieout" aria-live="polite"><div class="metric" id="tie-expected"><span>Contracted Expected ($)</span><strong>$28,077.86</strong><small>Source expected charges</small></div><div class="metric" id="tie-posted"><span>Posted Billed ($)</span><strong>$32,566.08</strong><small>Original posted gross</small></div><div class="metric" id="tie-open"><span>Open Residual Variance ($)</span><strong>+$6,255.05</strong><small>$7,399.19 absolute · 2 unquantified</small></div><div class="metric" id="tie-closed"><span>Verified Closed ($)</span><strong>$0.00</strong><small>0 verified cases · original magnitude</small></div></div>
+<div class="subline"><span id="status" role="status">12 source records · 10 findings</span><span>Open net and absolute variance across rule-specific findings</span></div>
 <nav class="tabs" aria-label="Workbench views"><button data-view="queue" aria-current="page">Exception queue</button><button data-view="evidence">Evidence inspector</button><button data-view="resolve">Resolution workflow</button><button data-view="batch">Batch &amp; controls</button></nav>
-<div id="summary" class="metrics"></div>
-<section id="queue" class="view"><div class="sectionheader"><div><h2>Review queue</h2><p>Sorted by absolute discrepancy; billing, potential duplicates and AR are separated.</p></div><label>Search <input id="search" type="search" placeholder="Case, account, issue"></label><label>Category <select id="category"><option value="">All categories</option><option>Billing discrepancy</option><option>Order discrepancy</option><option>Unapplied credit</option><option>Open receivable</option><option>Evidence required</option></select></label></div><div class="workspace"><div><div class="tablewrap"><table><thead><tr><th>Case / account</th><th>Exception</th><th>Signed variance</th><th>Owner</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div><div class="pagination"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div></div><aside id="quick" class="panel" aria-live="polite"></aside></div></section>
-<section id="evidence" class="view" hidden><div id="detail"></div></section>
-<section id="resolve" class="view" hidden><div id="resolution"></div></section>
-<section id="batch" class="view" hidden><h2>Batch reconciliation &amp; controls</h2><div id="batchcontent"></div><div class="panel"><h3>Review workload model</h3><p class="muted">Illustrative assumptions; excludes QA, maintenance, escalation and implementation costs.</p><div class="inputs"><label>Weekly exceptions <input id="weekly" type="number" min="0" max="100000" value="500"></label><label>Review minutes <input id="minutes" type="number" min="0" max="240" value="15"></label><label>Hourly labor rate (USD) <input id="hourly" type="number" min="0" max="500" value="45"></label><label>Eligible for automated classification (%) <input id="eligibility" type="range" min="0" max="100" value="70"><output id="percent"></output></label></div><div class="metrics" id="workload"></div></div></section>
-<footer>Workflow prototype · browser session events are not a production audit trail. <a href="https://github.com/arni1596/billing-reconciliation/tree/main/docs">Methodology and controls</a></footer></main><script type="module" src="./workbench.mjs"></script></body></html>
+<section id="queue" class="view"><div class="workspace"><div class="master"><div class="sectionheader"><div><h2>Review queue</h2><p>Sort: highest open variance first</p></div><label>Search <input id="search" type="search" placeholder="Case, account, issue"></label></div><div id="chips" class="chips" aria-label="Category filters"><button type="button" class="chip" data-category="" aria-pressed="true"><span>All</span><span class="chip-meta"><b>10</b> · +$6,255.05 · 2 unquantified</span></button><button type="button" class="chip" data-category="Billing discrepancy" aria-pressed="false"><span>Billing discrepancy</span><span class="chip-meta"><b>6</b> · +$4,488.22 · 1 unquantified</span></button><button type="button" class="chip" data-category="Order discrepancy" aria-pressed="false"><span>Order discrepancy</span><span class="chip-meta"><b>1</b> · +$25.00</span></button><button type="button" class="chip" data-category="Unapplied credit" aria-pressed="false"><span>Unapplied credit</span><span class="chip-meta"><b>1</b> · -$50.07</span></button><button type="button" class="chip" data-category="Open receivable" aria-pressed="false"><span>Open receivable</span><span class="chip-meta"><b>1</b> · +$1,791.90</span></button><button type="button" class="chip" data-category="Evidence required" aria-pressed="false"><span>Evidence required</span><span class="chip-meta"><b>1</b> · $0.00 · 1 unquantified</span></button></div><div class="tablewrap"><table><thead><tr><th>Case / account</th><th>Exception</th><th>Signed variance</th><th>Owner</th><th>Status</th></tr></thead><tbody id="rows"><tr class="selected"><td><button data-case="C-000004" aria-current="true">C-000004</button><small>Account 0004</small></td><td>Repeated charge reference<small>Billing discrepancy · Human review</small></td><td class="numeric positive">+$5,000.00</td><td>Billing Ops</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000011">C-000011</button><small>Account 0011</small></td><td>Open receivable<small>Open receivable · Human review</small></td><td class="numeric positive">+$1,791.90</td><td>AR</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000007">C-000007</button><small>Account 0007</small></td><td>Contracted rate step-up<small>Billing discrepancy · Human review</small></td><td class="numeric negative">-$480.00</td><td>Deal Desk</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000008">C-000008</button><small>Account 0008</small></td><td>Unapplied credit<small>Unapplied credit · Human review</small></td><td class="numeric negative">-$50.07</td><td>AR</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000003">C-000003</button><small>Account 0003</small></td><td>Unbilled overage<small>Billing discrepancy · Human review</small></td><td class="numeric negative">-$42.00</td><td>Billing Ops</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000001">C-000001</button><small>Account 0001</small></td><td>Quote/order mismatch<small>Order discrepancy · Human review</small></td><td class="numeric positive">+$25.00</td><td>Deal Desk</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000002">C-000002</button><small>Account 0002</small></td><td>Amendment proration<small>Billing discrepancy · Human review</small></td><td class="numeric positive">+$10.00</td><td>Billing Ops</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000009">C-000009</button><small>Account 0009</small></td><td>Rounding difference<small>Billing discrepancy · Materiality review</small></td><td class="numeric positive">+$0.22</td><td>Billing Ops</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000010">C-000010</button><small>Account 0010</small></td><td>Missing approval or source reference<small>Evidence required · Human review</small></td><td class="numeric ">Unquantified</td><td>Deal Desk</td><td><span class="pill ">Detected</span></td></tr><tr class=""><td><button data-case="C-000012">C-000012</button><small>Account 0012</small></td><td>Billing frequency mismatch<small>Billing discrepancy · Human review</small></td><td class="numeric ">Unquantified</td><td>Billing Ops</td><td><span class="pill ">Detected</span></td></tr></tbody></table></div><div class="pagination"><button id="prev" disabled>Previous</button><span id="page">Page 1 of 1 · 10 cases</span><button id="next" disabled>Next</button></div></div><aside class="inspector" aria-label="Selected case"><section id="detail" class="panel" aria-live="polite"><div class="section-head"><div><p class="eyebrow">3-way evidence · C-000004</p><h2>Repeated charge reference</h2><p class="muted">Account 0004 · Billing Ops</p></div><span class="pill ">Detected</span></div><div class="evidence-grid"><section class="evidence-card"><h3><span>01</span> Contract / amendment</h3><dl class="facts"><dt>Contract</dt><dd>CT-C-000004</dd><dt>Approval</dt><dd>Approved</dd><dt>Effective date</dt><dd>2026-12-15</dd><dt>Day-count basis</dt><dd>Not applicable</dd><dt>Contract expected</dt><dd>$5,000.00</dd><dt>Billing frequency</dt><dd>monthly</dd></dl></section><section class="evidence-card"><h3><span>02</span> Billing schedule</h3><dl class="facts"><dt>Order</dt><dd>ORD-C-000004</dd><dt>Order amount</dt><dd>$1,237.57</dd><dt>Period start</dt><dd>2026-12-01</dd><dt>End (exclusive)</dt><dd>2027-01-01</dd><dt>Schedule frequency</dt><dd>monthly</dd><dt>Scheduled charge</dt><dd>$5,000.00</dd></dl></section><section class="evidence-card"><h3><span>03</span> Posted invoice</h3><dl class="facts"><dt>Charge reference</dt><dd>CH-C-000004</dd><dt>Posted line</dt><dd>$5,000.00</dd><dt>Prior reference</dt><dd>CH-C-000004</dd><dt>Prior posted line</dt><dd>$5,000.00</dd><dt>Issued credit</dt><dd>$0.00</dd><dt>Applied credit</dt><dd>$0.00</dd><dt>Unpaid AR</dt><dd>$0.00</dd></dl></section></div><div class="calculation"><h3>Calculation &amp; control</h3><div class="formula">Rate × quantity = $5,000.00</div><dl class="facts"><dt>Expected charge</dt><dd>$5,000.00</dd><dt>Relevant posted amount</dt><dd>$10,000.00</dd><dt>Original signed variance</dt><dd>+$5,000.00</dd><dt>Current residual</dt><dd>+$5,000.00</dd></dl><p>Matching amounts alone are not sufficient. Repeated charge lineage requires investigation.</p></div></section><section id="resolution" class="panel"><div class="section-head"><div><p class="eyebrow">Resolution workflow</p><h2>Non-destructive adjustment</h2></div><span class="pill ">Detected</span></div><dl class="facts"><dt>Current residual</dt><dd>+$5,000.00</dd><dt>Proposals</dt><dd>0</dd><dt>Applied entries</dt><dd>0</dd></dl><p id="error" class="error" role="alert"></p><form id="proposal"><div class="inputs"><label>Action<select id="action"><option value="Credit memo">Credit Memo</option><option value="Validate distinct lineage">Valid Co-Term Override</option></select></label><label>Adjustment (signed USD)<input id="amount" inputmode="decimal" value="-5000.00" required></label><label>Owner<select id="owner"><option selected>Billing Ops</option><option >Deal Desk</option><option >AR</option></select></label><label>Reason code<select id="reasonCode" required><option value="CONTRACT_VARIANCE">Contract variance</option><option value="BILLING_CORRECTION">Billing correction</option><option value="CREDIT_APPLICATION">Credit application</option><option value="SOURCE_EVIDENCE">Source evidence</option><option value="POLICY_EXCEPTION">Policy exception</option></select></label><label>Source reference<input id="reference" placeholder="Evidence reference"></label><label>Decision note<textarea id="note" required placeholder="What does the evidence support?" rows="2"></textarea></label><label class="policy-input" hidden>Policy limit (USD)<input id="threshold" readonly value="5.00" inputmode="decimal"></label><label class="policy-input" hidden>Policy approval reference<input id="approval"></label></div><p class="muted">An override requires distinct source lineage; the repeated-reference case itself cannot pass that control.</p><button class="primary" type="submit">Submit proposal</button></form><details class="history"><summary>Session event history (0)</summary><ol class="events"></ol></details></section></aside></div></section>
+<section id="batch" class="view" hidden><h2>Batch reconciliation &amp; controls</h2><div id="batchcontent"></div><div class="panel"><h3>Review workload model</h3><p class="muted">Illustrative; excludes implementation, QA and maintenance.</p><div class="inputs"><label>Weekly exceptions <input id="weekly" type="number" min="0" max="100000" value="500"></label><label>Review minutes <input id="minutes" type="number" min="0" max="240" value="15"></label><label>Hourly labor rate (USD) <input id="hourly" type="number" min="0" max="500" value="45"></label><label>Eligible for automated classification (%) <input id="eligibility" type="range" min="0" max="100" value="70"><output id="percent"></output></label></div><div class="metrics" id="workload"></div></div></section>
+<footer>Synthetic dataset for portfolio demonstration · <a href="https://github.com/arni1596/billing-reconciliation/tree/main/docs">Methodology &amp; controls</a></footer>
+<noscript><p>Interactive resolution requires JavaScript. The validation baseline is shown above.</p></noscript></main><script>(()=>{"use strict";const model=(()=>{
+// Financial amounts are integer cents. All records and workflow events are fictional.
+const VERSION = 'workbench-v2';
+const TYPES = {
+  PRORATION: ['Amendment proration','Billing Ops','Billing discrepancy'],
+  DUPLICATE: ['Repeated charge reference','Billing Ops','Billing discrepancy'],
+  RAMP: ['Contracted rate step-up','Deal Desk','Billing discrepancy'],
+  USAGE: ['Unbilled overage','Billing Ops','Billing discrepancy'],
+  CREDIT: ['Unapplied credit','AR','Unapplied credit'],
+  ROUNDING: ['Rounding difference','Billing Ops','Billing discrepancy'],
+  EVIDENCE: ['Missing approval or source reference','Deal Desk','Evidence required'],
+  RECEIVABLE: ['Open receivable','AR','Open receivable'],
+  FREQUENCY: ['Billing frequency mismatch','Billing Ops','Billing discrepancy'],
+  ORDER: ['Quote/order mismatch','Deal Desk','Order discrepancy']
+};
+const DAY = 86400000;
+const days = (a,b) => (Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/DAY;
+const money = v => Number.isSafeInteger(v);
+function prorate(annual, start, end, basis) {
+  if (!money(annual) || annual<0 || !['ACT/365','ACT/366','30E/360'].includes(basis)) throw Error('Invalid proration input');
+  let n=days(start,end), d=basis==='ACT/365'?365:basis==='ACT/366'?366:360;
+  if(basis==='30E/360'){
+    const [y,m,a]=start.split('-').map(Number),[Y,M,b]=end.split('-').map(Number);
+    n=(Y-y)*360+(M-m)*30+Math.min(b,30)-Math.min(a,30);
+  }
+  if(!Number.isInteger(n)||n<0) throw Error('Invalid effective period');
+  const numerator=BigInt(annual)*BigInt(n),denominator=BigInt(d);
+  const cents=Number((numerator*2n+denominator)/(2n*denominator));
+  if(!money(cents))throw Error('Proration overflow');
+  return {cents,n,d};
+}
+function base(i, size=0){
+  const amount=100000+((i*7919+size*137)%1900000);
+  const id='C-'+String(i+1).padStart(6,'0');
+  return {id,account:'Account '+String(1+i%1200).padStart(4,'0'),contract:'CT-'+id,order:'ORD-'+id,
+    periodStart:'2026-12-01',periodEnd:'2027-01-01',effective:'2026-12-15',basis:'ACT/365',
+    model:'fixed',approved:true,annual:0,rate:amount,qty:1,scheduled:amount,posted:amount,quoteAmount:amount,orderAmount:amount,
+    expectedFrequency:'monthly',scheduleFrequency:'monthly',chargeRef:'CH-'+id,priorRef:null,priorPosted:0,
+    committed:0,usage:0,graceBps:0,unitRate:0,creditIssued:0,creditApplied:0,unpaid:0,rounding:false,
+    label:null};
+}
+function injected(i,kind,size){
+  const r=base(i,size);
+  switch(kind){
+    case 'PRORATION': {
+      r.model='proration';r.annual=3650000+(i%9)*36500;r.basis=['ACT/365','ACT/366','30E/360'][i%3];
+      r.scheduled=prorate(r.annual,r.effective,r.periodEnd,r.basis).cents;
+      r.posted=r.scheduled+1000+(i%20)*137;r.label='PRORATION';break;}
+    case 'DUPLICATE':r.posted=r.scheduled;r.priorRef=r.chargeRef;r.priorPosted=r.posted;r.label='DUPLICATE';break;
+    case 'VALID_COTERM':r.priorRef='AMD-'+r.id;r.priorPosted=r.posted;break;
+    case 'RAMP':r.model='ramp';r.rate=11000;r.qty=10+i%90;r.scheduled=8000*r.qty;r.posted=r.scheduled;r.label='RAMP';break;
+    case 'USAGE':r.model='usage';r.committed=10000;r.usage=10501+i%2500;r.graceBps=500;r.unitRate=12;r.scheduled=0;r.posted=0;r.label='USAGE';break;
+    case 'GRACE':r.model='usage';r.committed=10000;r.usage=10400;r.graceBps=500;r.unitRate=12;r.scheduled=0;r.posted=0;break;
+    case 'CREDIT':r.creditIssued=5000+i%50000;r.creditApplied=0;r.label='CREDIT';break;
+    case 'ROUNDING':r.rounding=true;r.posted+=14+(i%80);r.label='ROUNDING';break;
+    case 'EVIDENCE':r.approved=false;r.label='EVIDENCE';break;
+    case 'RECEIVABLE':r.unpaid=r.posted;r.label='RECEIVABLE';break;
+    case 'FREQUENCY':r.scheduleFrequency='annual';r.label='FREQUENCY';break;
+    case 'ORDER':r.orderAmount+=2500;r.label='ORDER';break;
+  }
+  return r;
+}
+function fixture(){
+  const kinds=['ORDER','PRORATION','USAGE','DUPLICATE','VALID_COTERM','GRACE','RAMP','CREDIT','ROUNDING','EVIDENCE','RECEIVABLE','FREQUENCY'];
+  // The original PostgreSQL $77 / 16-scenario baseline remains separate; this is the expanded workbench fixture.
+  const rows=kinds.map((k,i)=>injected(i,k,0));
+  rows[0].orderAmount=rows[0].quoteAmount+2500;
+  rows[1].posted=rows[1].scheduled+1000;
+  rows[2].usage=10850; // 350 billable units × $0.12 = $42
+  rows[3].rate=rows[3].scheduled=rows[3].posted=rows[3].priorPosted=500000;
+  rows[4].rate=rows[4].scheduled=rows[4].posted=rows[4].priorPosted=500000;
+  return rows;
+}
+function enterprise(size=50000,seed=42){
+  if(!Number.isInteger(size)||size<1||size>50000||!Number.isInteger(seed))throw Error('Invalid batch');
+  let state=seed>>>0; const next=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state;};
+  const kinds=['PRORATION','DUPLICATE','RAMP','USAGE','CREDIT','ROUNDING','EVIDENCE','RECEIVABLE','FREQUENCY','ORDER','VALID_COTERM','GRACE'];
+  return Array.from({length:size},(_,i)=>{const draw=next();return draw%1000<25?injected(i,kinds[next()%kinds.length],seed):base(i,seed);});
+}
+function stress(){
+  // Explicit holdout inputs and labels, independent of the scale generator's injected cases.
+  const row=(i,patch)=>({...base(100+i),id:'S-'+String(i).padStart(3,'0'),...patch});
+  return [
+    row(1,{model:'proration',annual:3660000,effective:'2028-02-15',periodStart:'2028-02-01',periodEnd:'2028-03-01',basis:'ACT/366',scheduled:150000,posted:149999,label:'PRORATION'}),
+    row(2,{model:'proration',annual:3600000,effective:'2027-01-30',periodStart:'2027-01-01',periodEnd:'2027-02-28',basis:'30E/360',scheduled:280000,posted:280000}),
+    row(3,{model:'usage',committed:10000,usage:10500,graceBps:500,unitRate:12,scheduled:0,posted:0}),
+    row(4,{model:'usage',committed:10000,usage:10501,graceBps:500,unitRate:12,scheduled:0,posted:0,label:'USAGE'}),
+    row(5,{priorRef:'EXPANSION-5',priorPosted:500000,rate:500000,scheduled:500000,posted:500000}),
+    row(6,{chargeRef:'DUP-6',priorRef:'DUP-6',priorPosted:500000,rate:500000,scheduled:500000,posted:500000,label:'DUPLICATE'}),
+    row(7,{model:'ramp',rate:11000,qty:2,scheduled:16000,posted:16000,label:'RAMP'}),
+    row(8,{creditIssued:1000,creditApplied:999,label:'CREDIT'}),
+    row(9,{rounding:true,rate:10000,scheduled:10000,posted:10001,label:'ROUNDING'}),
+    row(10,{approved:false,posted:0,label:'EVIDENCE'}),
+    row(11,{chargeRef:'',label:'EVIDENCE'}),
+    row(12,{unpaid:10000,label:'RECEIVABLE'}),
+    row(13,{expectedFrequency:'quarterly',scheduleFrequency:'monthly',label:'FREQUENCY'}),
+    row(14,{quoteAmount:15000,orderAmount:14000,label:'ORDER'}),
+    row(15,{model:'ramp',rate:11000,qty:2,scheduled:16000,posted:22000,label:'RAMP'})
+  ];
+}
+function expected(r){
+  if(r.model==='proration')return prorate(r.annual,r.effective,r.periodEnd,r.basis).cents;
+  if(r.model==='usage')return Math.max(0,r.usage-r.committed-Math.floor(r.committed*r.graceBps/10000))*r.unitRate;
+  return r.rate*r.qty;
+}
+function detect(r){
+  const e=expected(r), sameRef=r.priorRef!==null&&r.priorRef===r.chargeRef;
+  const posted=r.posted+(sameRef?r.priorPosted:0);
+  let rule=null,variance=null;
+  if(!r.approved||!r.chargeRef)rule='EVIDENCE';
+  else if(r.orderAmount!==r.quoteAmount){rule='ORDER';variance=r.orderAmount-r.quoteAmount;}
+  else if(r.scheduleFrequency!==r.expectedFrequency)rule='FREQUENCY';
+  else if(sameRef){rule='DUPLICATE';variance=posted-e;}
+  else if(r.model==='proration'&&posted!==e){rule='PRORATION';variance=posted-e;}
+  else if(r.model==='ramp'&&(r.scheduled!==e||posted!==e)){rule='RAMP';variance=posted-e;}
+  else if(r.model==='usage'&&posted!==e){rule='USAGE';variance=posted-e;}
+  else if(r.creditIssued!==r.creditApplied){rule='CREDIT';variance=r.creditApplied-r.creditIssued;}
+  else if(r.unpaid>0){rule='RECEIVABLE';variance=r.unpaid;}
+  else if(posted!==e){rule=r.rounding?'ROUNDING':'RAMP';variance=posted-e;}
+  return rule?{id:r.id,rule,variance,expected:e,posted,owner:TYPES[rule][1],category:TYPES[rule][2]}:null;
+}
+function reconcile(rows){
+  const cases=[],totals={contracted:0,scheduled:0,posted:0,issued:0,applied:0,receivable:0,confirmed:0,potential:0,ar:0,order:0,signed:0};
+  for(const r of rows){
+    const c=detect(r);totals.contracted+=expected(r)+(r.priorRef&&r.priorRef!==r.chargeRef?r.priorPosted:0);
+    totals.scheduled+=r.scheduled+(r.priorRef&&r.priorRef!==r.chargeRef?r.priorPosted:0);totals.posted+=r.posted+r.priorPosted;
+    totals.issued+=r.creditIssued;totals.applied+=r.creditApplied;totals.receivable+=r.unpaid;
+    if(c){cases.push(c);if(c.variance!==null){if(c.rule==='DUPLICATE')totals.potential+=Math.abs(c.variance);else if(c.category==='Billing discrepancy'){totals.confirmed+=Math.abs(c.variance);totals.signed+=c.variance;}else if(c.category==='Order discrepancy')totals.order+=Math.abs(c.variance);else totals.ar+=Math.abs(c.variance);}}
+  }
+  return {cases,totals};
+}
+function evaluate(rows){
+  let tp=0,fp=0,fn=0,tn=0;
+  for(const r of rows){const predicted=detect(r)?.rule??null;if(predicted===r.label){if(predicted)tp++;else tn++;}else{if(predicted)fp++;if(r.label)fn++;}}
+  return {tp,fp,fn,tn,precision:tp/(tp+fp)||0,recall:tp/(tp+fn)||0};
+}
+const actions={PRORATION:['Credit memo','Catch-up invoice'],DUPLICATE:['Credit memo','Validate distinct lineage'],RAMP:['Credit memo','Catch-up invoice'],USAGE:['Credit memo','Catch-up invoice'],CREDIT:['Apply open credit'],ROUNDING:['Credit memo','Catch-up invoice','Policy write-off'],EVIDENCE:['Supply source evidence'],RECEIVABLE:['Record payment'],FREQUENCY:['Correct schedule frequency'],ORDER:['Correct order amount']};
+function newWorkflow(c){return {caseId:c.id,status:'Detected',phase:'detected',events:[],proposal:null,proposals:[],applied:[],residual:c.variance};}
+function event(w,type,detail){return {...w,events:[...w.events,{seq:w.events.length+1,type,detail,at:new Date().toISOString()}]};}
+function investigate(w){if(w.status!=='Detected')throw Error('Already investigated');return event({...w,status:'Investigating',phase:'investigating'},'investigated','Evidence reviewed');}
+function propose(w,c,{action,amount=0,note,owner,reference='',threshold=500,approval='',reasonCode='OTHER'}) {
+  if(!['investigating','checked'].includes(w.phase)||w.status==='Verified Closed'||!actions[c.rule]?.includes(action)||!note?.trim()||!reasonCode?.trim()||!owner?.trim()||!money(amount)||!money(threshold)||threshold<0)throw Error('Invalid proposal');
+  if(action==='Policy write-off'&&(!approval.trim()||Math.abs(amount)>threshold||Math.abs(w.residual??Infinity)>threshold))throw Error('Write-off requires policy approval, within threshold');
+  if(['Credit memo','Policy write-off'].includes(action)&&amount>=0||action==='Catch-up invoice'&&amount<=0||['Apply open credit','Record payment'].includes(action)&&amount<=0)throw Error('Invalid adjustment direction');
+  if(['Validate distinct lineage','Supply source evidence','Correct schedule frequency','Correct scheduled rate','Correct order amount'].includes(action)&&!reference.trim())throw Error('Source reference required');
+  const proposal={action,amount,note,reasonCode,owner,reference,threshold,approval};
+  return event({...w,status:'Pending Verification',phase:'proposed',proposal,proposals:[...w.proposals,proposal]},'proposed',action+' · '+reasonCode);
+}
+function approve(w){if(w.phase!=='proposed')throw Error('No proposal');return event({...w,phase:'approved'},'approved','Explicit simulated approval');}
+function apply(w){if(w.phase!=='approved')throw Error('Approval required');return event({...w,status:'Pending Verification',phase:'applied',applied:[...w.applied,{...w.proposal}]},'applied','Simulated append-only adjustment');}
+function verify(w,c,r){
+  if(w.status!=='Pending Verification'||w.phase!=='applied')throw Error('No applied adjustment');
+  const a=w.applied;let residual=c.variance,ok=false;
+  if(c.rule==='FREQUENCY'){ok=a.some(p=>p.action==='Correct schedule frequency'&&p.reference===r.expectedFrequency);if(ok)residual=0;}
+  else if(c.rule==='ORDER'){residual=c.variance-a.filter(p=>p.action==='Correct order amount'&&p.reference===r.contract).reduce((n,p)=>n+p.amount,0);ok=residual===0;}
+  else if(c.rule==='EVIDENCE'){ok=a.some(p=>p.action==='Supply source evidence'&&p.reference===r.contract);if(ok)residual=0;}
+  else if(c.rule==='DUPLICATE'&&a.some(p=>p.action==='Validate distinct lineage'&&p.reference==='AMD-'+r.id&&r.priorRef!==r.chargeRef)){ok=true;residual=0;}
+  else if(c.rule==='CREDIT'){residual=c.variance+a.filter(p=>p.action==='Apply open credit').reduce((n,p)=>n+p.amount,0);ok=residual===0;}
+  else if(c.rule==='RECEIVABLE'){residual=c.variance-a.filter(p=>p.action==='Record payment').reduce((n,p)=>n+p.amount,0);ok=residual===0;}
+  else if(residual!==null){residual+=a.filter(p=>['Credit memo','Catch-up invoice','Policy write-off'].includes(p.action)).reduce((n,p)=>n+p.amount,0);ok=residual===0&&!(c.rule==='RAMP'&&r.scheduled!==c.expected); }
+  return event({...w,status:ok?'Verified Closed':'Pending Verification',phase:ok?'closed':'checked',residual},'verified',ok?'Rule satisfied':'Residual or source control still outstanding');
+}
+// Ramped billing needs both corrected schedule and financial adjustment.
+function verifyCase(w,c,r){
+  if(c.rule!=='RAMP'||r.scheduled===c.expected)return verify(w,c,r);
+  const fixed=w.applied.some(p=>p.action==='Correct scheduled rate'&&p.reference==='rate:'+c.expected);
+  return verify(w,c,fixed?{...r,scheduled:c.expected}:r);
+}
+actions.RAMP.push('Correct scheduled rate');
+
+// An operational tally, not recovered revenue: net and magnitude are computed from
+// the individual rule residuals; unquantified controls remain explicitly separate.
+function controlTieOut(cases, workflows){
+  const all={count:0,net:0,absolute:0,unquantified:0,closed:0,closedMagnitude:0};
+  const categories={};for(const c of cases){
+    const w=workflows.get(c.id);if(!w)throw Error('Missing workflow for '+c.id);
+    const group=categories[c.category]??={count:0,net:0,absolute:0,unquantified:0,closed:0,closedMagnitude:0};
+    for(const bucket of [all,group]){
+      bucket.count++;
+      if(w.status==='Verified Closed'){bucket.closed++;bucket.closedMagnitude+=Math.abs(c.variance??0);}
+      else if(w.residual===null)bucket.unquantified++;
+      else{bucket.net+=w.residual;bucket.absolute+=Math.abs(w.residual);}
+    }
+  }
+  return {all,categories};
+}
+
+return {TYPES,VERSION,actions,apply,approve,controlTieOut,detect,enterprise,evaluate,expected,fixture,investigate,newWorkflow,propose,prorate,reconcile,stress,verify,verifyCase};})();const presentation=(()=>{const {TYPES,VERSION,actions,apply,approve,controlTieOut,detect,enterprise,evaluate,expected,fixture,investigate,newWorkflow,propose,prorate,reconcile,stress,verify,verifyCase}=model;
+
+const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n===null?'Unquantified':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(n/100);
+const signed=n=>n===null?'Unquantified':(n>0?'+':'')+fmt(n),num=n=>n.toLocaleString('en-US');
+const metric=(label,value,sub='',id='')=>'<div class="metric"'+(id?' id="'+esc(id)+'"':'')+'><span>'+esc(label)+'</span><strong>'+esc(value)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>';
+const facts=entries=>'<dl class="facts">'+entries.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join('')+'</dl>';
+const CATEGORIES=['','Billing discrepancy','Order discrepancy','Unapplied credit','Open receivable','Evidence required'];
+const route=(c,materiality)=>c.rule==='ROUNDING'&&Math.abs(c.variance??Infinity)<=materiality?'Materiality review':'Human review';
+const SORT=(a,b)=>Math.abs(b.variance??-1)-Math.abs(a.variance??-1)||a.id.localeCompare(b.id);
+function tieMarkup(result,workflows){
+  const t=result.totals,{all}=controlTieOut(result.cases,workflows);
+  return metric('Contracted Expected ($)',fmt(t.contracted),'Source expected charges','tie-expected')+
+    metric('Posted Billed ($)',fmt(t.posted),'Original posted gross','tie-posted')+
+    metric('Open Residual Variance ($)',signed(all.net),fmt(all.absolute)+' absolute · '+all.unquantified+' unquantified','tie-open')+
+    metric('Verified Closed ($)',fmt(all.closedMagnitude),all.closed+' verified cases · original magnitude','tie-closed');
+}
+function chipsMarkup(result,workflows,category){
+  const {all,categories}=controlTieOut(result.cases,workflows);
+  return CATEGORIES.map(k=>{const g=k?categories[k]:all;return '<button type="button" class="chip" data-category="'+esc(k)+'" aria-pressed="'+(category===k)+'"><span>'+esc(k||'All')+'</span><span class="chip-meta"><b>'+num(g?.count??0)+'</b> · '+esc(signed(g?.net??0))+(g?.unquantified?' · '+g.unquantified+' unquantified':'')+'</span></button>';}).join('');
+}
+function queueMarkup(cases,lookup,workflows,selected,materiality){
+  return cases.map(c=>{const w=workflows.get(c.id),r=lookup.get(c.id);return '<tr class="'+(c.id===selected?'selected':'')+'"><td><button data-case="'+esc(c.id)+'"'+(c.id===selected?' aria-current="true"':'')+'>'+esc(c.id)+'</button><small>'+esc(r.account)+'</small></td><td>'+esc(TYPES[c.rule][0])+'<small>'+esc(c.category)+' · '+esc(route(c,materiality))+'</small></td><td class="numeric '+(w.residual<0?'negative':w.residual>0?'positive':'')+'">'+esc(signed(w.residual))+'</td><td>'+esc(c.owner)+'</td><td><span class="pill '+(w.status==='Verified Closed'?'closed':'')+'">'+esc(w.status)+'</span></td></tr>';}).join('')||'<tr><td colspan="5">No findings match.</td></tr>';
+}
+const BASIS={'ACT/365':'Actual/365','ACT/366':'Actual/366','30E/360':'30/360 (European)'};
+const explanation=c=>({PRORATION:'Compare the approved effective date and prorated charge with the posted line.',DUPLICATE:'Matching amounts alone are not sufficient. Repeated charge lineage requires investigation.',RAMP:'Correct both the billing schedule and the financial variance.',USAGE:'Bill usage only above the committed units and contractual grace allowance.',CREDIT:'Apply the outstanding approved credit; do not issue it twice.',ROUNDING:'Materiality is a routing policy, not automatic authorization.',EVIDENCE:'Obtain source approval and a valid reference before closing.',RECEIVABLE:'A valid unpaid invoice is an AR item, not billing leakage.',FREQUENCY:'Verify the schedule cadence against the contract.',ORDER:'Correct the upstream order, not the posted invoice.'})[c.rule];
+function evidenceMarkup(c,r,w,comparison=false){
+  let formula='Rate × quantity = '+fmt(expected(r));
+  if(r.model==='proration'){const p=prorate(r.annual,r.effective,r.periodEnd,r.basis);formula=fmt(r.annual)+' × '+p.n+' / '+p.d+' = '+fmt(p.cents)+' · '+BASIS[r.basis]+' ('+r.basis+')';}
+  if(r.model==='usage')formula='max(0, '+r.usage+' − '+r.committed+' − '+Math.floor(r.committed*r.graceBps/10000)+') × '+fmt(r.unitRate)+' = '+fmt(expected(r));
+  const cards=[
+    ['01','Contract / amendment',[['Contract',r.contract],['Approval',r.approved?'Approved':'Missing'],['Effective date',r.effective],['Day-count basis',r.model==='proration'?BASIS[r.basis]:'Not applicable'],['Contract expected',fmt(c.expected)],['Billing frequency',r.expectedFrequency]]],
+    ['02','Billing schedule',[['Order',r.order],['Order amount',fmt(r.orderAmount)],['Period start',r.periodStart],['End (exclusive)',r.periodEnd],['Schedule frequency',r.scheduleFrequency],['Scheduled charge',fmt(r.scheduled)]]],
+    ['03','Posted invoice',[['Charge reference',r.chargeRef],['Posted line',fmt(r.posted)],['Prior reference',r.priorRef],['Prior posted line',fmt(r.priorPosted)],['Issued credit',fmt(r.creditIssued)],['Applied credit',fmt(r.creditApplied)],['Unpaid AR',fmt(r.unpaid)]]]
+  ];
+  let trap='';
+  if(comparison&&c.rule==='DUPLICATE'){
+    const clean=fixture()[4];const valid=detect(clean)===null;
+    trap='<section class="comparison"><h3>Equal amounts, different lineage</h3><div class="comparison-grid"><div><span class="pill">Repeated reference</span>'+facts([['Base',r.chargeRef],['Second',r.priorRef],['Each posted',fmt(r.posted)],['Result','Potential duplicate']])+'</div><div><span class="pill closed">Valid co-term</span>'+facts([['Base',clean.chargeRef],['Expansion',clean.priorRef],['Each posted',fmt(clean.posted)],['Result',valid?'No finding':'Review']])+'</div></div></section>';
+  }
+  return '<div class="section-head"><div><p class="eyebrow">3-way evidence · '+esc(c.id)+'</p><h2>'+esc(TYPES[c.rule][0])+'</h2><p class="muted">'+esc(r.account)+' · '+esc(c.owner)+'</p></div><span class="pill '+(w.status==='Verified Closed'?'closed':'')+'">'+esc(w.status)+'</span></div>'+trap+'<div class="evidence-grid">'+cards.map(([n,title,data])=>'<section class="evidence-card"><h3><span>'+n+'</span> '+esc(title)+'</h3>'+facts(data)+'</section>').join('')+'</div><div class="calculation"><h3>Calculation &amp; control</h3><div class="formula">'+esc(formula)+'</div>'+facts([['Expected charge',fmt(c.expected)],['Relevant posted amount',fmt(c.posted)],['Original signed variance',signed(c.variance)],['Current residual',signed(w.residual)]])+'<p>'+esc(explanation(c))+'</p></div>';
+}
+const actionLabel=a=>({'Credit memo':'Credit Memo','Catch-up invoice':'Catch-Up Invoice','Apply open credit':'Apply Open Credit','Policy write-off':'Policy Write-Off','Validate distinct lineage':'Valid Co-Term Override'})[a]??a;
+function resolutionMarkup(c,r,w,materiality){
+  const stage=w.status, phase=w.phase;
+  const hint=c.rule==='FREQUENCY'?'Approved frequency: '+r.expectedFrequency:c.rule==='EVIDENCE'||c.rule==='ORDER'?'Verified source reference: '+r.contract:c.rule==='RAMP'?'Schedule correction reference: rate:'+c.expected+' (minor units).':c.rule==='DUPLICATE'?'An override requires distinct source lineage; the repeated-reference case itself cannot pass that control.':'';
+  const recommended=['RECEIVABLE','ORDER'].includes(c.rule)?w.residual:-(w.residual??0);
+  let controls='';
+  if(phase==='proposed')controls='<button id="approve" class="primary">Approve proposal (sandbox)</button>';
+  else if(phase==='approved')controls='<button id="apply" class="primary">Apply simulated adjustment</button>';
+  else if(phase==='applied')controls='<button id="verify" class="primary">Re-Run Reconciliation</button>';
+  else if(phase==='closed')controls='<p class="pill closed">Verified Closed · residual $0.00</p>';
+  else if(['detected','investigating','checked'].includes(phase)){
+    controls='<form id="proposal"><div class="inputs"><label>Action<select id="action">'+actions[c.rule].map(x=>'<option value="'+esc(x)+'">'+esc(actionLabel(x))+'</option>').join('')+'</select></label><label>Adjustment (signed USD)<input id="amount" inputmode="decimal" value="'+((recommended??0)/100).toFixed(2)+'" required></label><label>Owner<select id="owner">'+['Billing Ops','Deal Desk','AR'].map(x=>'<option '+(x===c.owner?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Reason code<select id="reasonCode" required><option value="CONTRACT_VARIANCE">Contract variance</option><option value="BILLING_CORRECTION">Billing correction</option><option value="CREDIT_APPLICATION">Credit application</option><option value="SOURCE_EVIDENCE">Source evidence</option><option value="POLICY_EXCEPTION">Policy exception</option></select></label><label>Source reference<input id="reference" placeholder="Evidence reference"></label><label>Decision note<textarea id="note" required placeholder="What does the evidence support?" rows="2"></textarea></label><label class="policy-input" hidden>Policy limit (USD)<input id="threshold" readonly value="'+(materiality/100).toFixed(2)+'" inputmode="decimal"></label><label class="policy-input" hidden>Policy approval reference<input id="approval"></label></div>'+(hint?'<p class="muted">'+esc(hint)+'</p>':'')+'<button class="primary" type="submit">Submit proposal</button></form>';
+  }
+  return '<div class="section-head"><div><p class="eyebrow">Resolution workflow</p><h2>Non-destructive adjustment</h2></div><span class="pill '+(stage==='Verified Closed'?'closed':'')+'">'+esc(stage)+'</span></div>'+facts([['Current residual',signed(w.residual)],['Proposals',w.proposals.length],['Applied entries',w.applied.length]])+(w.proposal?'<div class="proposal-summary"><strong>Latest proposal</strong><p>'+esc(actionLabel(w.proposal.action))+' · '+fmt(w.proposal.amount)+' · '+esc(w.proposal.owner)+'</p><small>'+esc(w.proposal.reasonCode)+' · '+esc(w.proposal.note)+'</small></div>':'')+'<p id="error" class="error" role="alert"></p>'+controls+'<details class="history"'+(w.events.length?' open':'')+'><summary>Session event history ('+w.events.length+')</summary><ol class="events">'+w.events.map(e=>'<li><strong>'+esc(e.type)+'</strong> · '+esc(e.detail)+'<small> '+esc(e.at)+'</small></li>').join('')+'</ol></details>';
+}
+
+return {CATEGORIES,SORT,chipsMarkup,esc,evidenceMarkup,facts,fmt,metric,num,queueMarkup,resolutionMarkup,route,signed,tieMarkup};})();const xlsx=(()=>{
+// Minimal uncompressed OOXML workbook; no CDN, dependencies or external network.
+const enc=new TextEncoder();
+const xml=s=>String(s??'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships',pkg='http://schemas.openxmlformats.org/package/2006/relationships';
+const col=i=>{let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s;};
+const sheet=rows=>'<worksheet xmlns="'+ns+'"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><sheetData>'+rows.map((row,i)=>'<row r="'+(i+1)+'">'+row.map((v,j)=>{const ref=col(j)+(i+1);if(typeof v==='number'&&Number.isFinite(v))return '<c r="'+ref+'"><v>'+v+'</v></c>';if(v&&typeof v==='object'&&v.formula)return '<c r="'+ref+'"><f>'+xml(v.formula)+'</f><v>'+v.value+'</v></c>';return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';}).join('')+'</row>').join('')+'</sheetData></worksheet>';
+const crcTable=Array.from({length:256},(_,i)=>{for(let j=0;j<8;j++)i=(i&1)?0xedb88320^(i>>>1):i>>>1;return i>>>0;});
+const crc=b=>{let c=0xffffffff;for(const v of b)c=crcTable[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+function zip(files){const chunks=[],central=[];let offset=0,cs=0;const header=n=>new Uint8Array(n);const put=(b,fields)=>{const v=new DataView(b.buffer);for(const [o,n,size] of fields)size===2?v.setUint16(o,n,true):v.setUint32(o,n,true);};
+ for(const [name,content] of files){const n=enc.encode(name),b=enc.encode(content),c=crc(b),h=header(30),z=header(46);put(h,[[0,0x04034b50,4],[4,20,2],[12,33,2],[14,c,4],[18,b.length,4],[22,b.length,4],[26,n.length,2]]);put(z,[[0,0x02014b50,4],[4,20,2],[6,20,2],[14,33,2],[16,c,4],[20,b.length,4],[24,b.length,4],[28,n.length,2],[42,offset,4]]);chunks.push(h,n,b);central.push(z,n);offset+=h.length+n.length+b.length;cs+=z.length+n.length;}
+ const end=header(22);put(end,[[0,0x06054b50,4],[8,files.length,2],[10,files.length,2],[12,cs,4],[16,offset,4]]);const out=new Uint8Array(offset+cs+22);let p=0;for(const x of [...chunks,...central,end]){out.set(x,p);p+=x.length;}return out;}
+function workbook(sheets){const names=Object.keys(sheets),files=[];
+ files.push(['[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+names.map((_,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>']);
+ files.push(['_rels/.rels','<Relationships xmlns="'+pkg+'"><Relationship Id="rId1" Type="'+rel+'/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+ files.push(['xl/workbook.xml','<workbook xmlns="'+ns+'" xmlns:r="'+rel+'"><sheets>'+names.map((n,i)=>'<sheet name="'+xml(n)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets><calcPr fullCalcOnLoad="1"/></workbook>']);
+ files.push(['xl/_rels/workbook.xml.rels','<Relationships xmlns="'+pkg+'">'+names.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="'+rel+'/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>']);
+ names.forEach((n,i)=>files.push(['xl/worksheets/sheet'+(i+1)+'.xml',sheet(sheets[n])]));return zip(files);}
+
+return {workbook};})();{const {TYPES,VERSION,actions,apply,approve,controlTieOut,detect,enterprise,evaluate,expected,fixture,investigate,newWorkflow,propose,prorate,reconcile,stress,verify,verifyCase}=model;const {CATEGORIES,SORT,chipsMarkup,esc,evidenceMarkup,facts,fmt,metric,num,queueMarkup,resolutionMarkup,route,signed,tieMarkup}=presentation;const {workbook}=xlsx;
+
+
+const $=id=>document.getElementById(id);
+const PAGE=16, datasets=new Map(), jumps={proration:'C-000002',duplicate:'C-000004',credit:'C-000008'};
+let rows=[],result,lookup=new Map(),workflows=new Map(),selected=null,page=0,view='queue',category='',scenario=null,materiality=500;
+function load(){
+ const mode=$('mode').value;
+ if(!datasets.has(mode)){
+  const data=({fixture,enterprise,stress})[mode](), rec=reconcile(data);
+  datasets.set(mode,{rows:data,result:rec,lookup:new Map(data.map(r=>[r.id,r])),workflows:new Map(rec.cases.map(c=>[c.id,newWorkflow(c)]))});
+ }
+ ({rows,result,lookup,workflows}=datasets.get(mode));
+ selected=result.cases.filter(c=>workflows.get(c.id).status!=='Verified Closed').sort((a,b)=>Math.abs(workflows.get(b.id).residual??-1)-Math.abs(workflows.get(a.id).residual??-1)||SORT(a,b))[0]?.id??result.cases[0]?.id;
+ page=0;category='';scenario=null;$('search').value='';
+ $('status').textContent=num(rows.length)+' source records · '+num(result.cases.length)+' findings';
+ render();
+}
+function active(){const c=result.cases.find(c=>c.id===selected);return c?{c,r:lookup.get(c.id),w:workflows.get(c.id)}:null;}
+function setView(n,scroll=true){
+ view=n;$('queue').hidden=n==='batch';$('batch').hidden=n!=='batch';
+ document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.view===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ render();if(scroll&&['evidence','resolve'].includes(n))$(n==='evidence'?'detail':'resolution').scrollIntoView({block:'nearest'});
+}
+function render(){
+ $('summary').innerHTML=tieMarkup(result,workflows);
+ document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scenario===scenario)));
+ if(view==='batch')renderBatch();else renderQueue();
+}
+function renderQueue(){
+ const search=$('search').value.toLowerCase();
+ const filtered=result.cases.filter(c=>(!category||c.category===category)&&[c.id,lookup.get(c.id).account,TYPES[c.rule][0],c.owner,workflows.get(c.id).status].join(' ').toLowerCase().includes(search)).sort((a,b)=>{
+ const wa=workflows.get(a.id),wb=workflows.get(b.id);return Number(wa.status==='Verified Closed')-Number(wb.status==='Verified Closed')||Math.abs(wb.residual??-1)-Math.abs(wa.residual??-1)||SORT(a,b);});
+ const pages=Math.max(1,Math.ceil(filtered.length/PAGE));page=Math.max(0,Math.min(page,pages-1));
+ const visible=filtered.slice(page*PAGE,(page+1)*PAGE);
+ if(!filtered.some(c=>c.id===selected))selected=visible[0]?.id;
+ $('chips').innerHTML=chipsMarkup(result,workflows,category);
+ $('rows').innerHTML=queueMarkup(visible,lookup,workflows,selected,materiality);
+ $('page').textContent='Page '+(page+1)+' of '+pages+' · '+num(filtered.length)+' cases';$('prev').disabled=page===0;$('next').disabled=page>=pages-1;
+ const a=active();$('detail').innerHTML=a?evidenceMarkup(a.c,a.r,a.w,scenario==='duplicate'):'<h2>Evidence inspector</h2><p class="muted">No case selected.</p>';
+ $('resolution').innerHTML=a?resolutionMarkup(a.c,a.r,a.w,materiality):'<h2>Resolution workflow</h2><p class="muted">Select a case.</p>';
+ if(a)bindResolution(a);
+}
+function bindResolution({c,r}){
+ const change=fn=>{try{workflows.set(c.id,fn(workflows.get(c.id)));render();}catch(e){$('error').textContent=e.message;}};
+ $('approve')?.addEventListener('click',()=>change(approve));$('apply')?.addEventListener('click',()=>change(apply));$('verify')?.addEventListener('click',()=>change(w=>verifyCase(w,c,r)));
+ $('action')?.addEventListener('change',()=>document.querySelectorAll('.policy-input').forEach(el=>el.hidden=$('action').value!=='Policy write-off'));
+ $('proposal')?.addEventListener('submit',e=>{e.preventDefault();change(w=>propose(w.phase==='detected'?investigate(w):w,c,{action:$('action').value,amount:cents($('amount').value),note:$('note').value,owner:$('owner').value,reasonCode:$('reasonCode').value,reference:$('reference').value,threshold:cents($('threshold').value),approval:$('approval').value}));});
+}
+function jump(key){if($('mode').value!=='fixture'){$('mode').value='fixture';load();}scenario=key;category='';selected=jumps[key];$('search').value=selected;page=0;setView('queue',false);}
+function cents(s){if(!/^-?\d+(\.\d{1,2})?$/.test(s.trim()))throw Error('Enter currency with at most two decimal places.');const [a,b='']=s.trim().replace(/^-/,'').split('.');const v=Number(a)*100+Number(b.padEnd(2,'0'));if(!Number.isSafeInteger(v))throw Error('Amount too large');return s.trim().startsWith('-')?-v:v;}
+function renderBatch(){const t=result.totals,e=evaluate(rows),hold=evaluate(stress());$('batchcontent').innerHTML='<div class="panel"><h3>Original source control totals (before simulation adjustments)</h3>'+facts([['Expected charge total',fmt(t.contracted)],['Scheduled charge total',fmt(t.scheduled)],['Posted gross',fmt(t.posted)],['Credits issued',fmt(t.issued)],['Credits applied',fmt(t.applied)],['Open receivable',fmt(t.receivable)],['Confirmed billing signed variance',signed(t.signed)],['Confirmed billing absolute magnitude',fmt(t.confirmed)],['Potential duplicate magnitude',fmt(t.potential)],['Order discrepancy magnitude (not invoiced exposure)',fmt(t.order)],['Simulated posted adjustments',fmt(adjustmentTotal())],['Simulated adjusted gross',fmt(t.posted+adjustmentTotal())]])+'<p class="muted">Charge totals are period transactions, not ARR. Billing and AR findings are not summed into a recovery estimate. Source totals remain unchanged after simulated actions.</p><button id="export" class="primary">Export case workpaper (.xlsx)</button> <a href="https://github.com/arni1596/billing-reconciliation/raw/main/outputs/q2i_review.xlsx">Original PostgreSQL Excel workbook</a></div><div class="panel"><h3>Rule validation</h3>'+facts([['Current batch precision',(e.precision*100).toFixed(1)+'%'],['Current batch recall',(e.recall*100).toFixed(1)+'%'],['Hand-authored stress records',stress().length],['Stress precision',(hold.precision*100).toFixed(1)+'%'],['Stress recall',(hold.recall*100).toFixed(1)+'%'],['Stress TP / FP / FN / TN',[hold.tp,hold.fp,hold.fn,hold.tn].join(' / ')]])+'<p class="muted">Known labels are used only for evaluation. These synthetic results are not proof of production detection quality.</p></div><div class="panel"><h3>Materiality routing policy</h3><label>Illustrative threshold (USD)<input id="policy" inputmode="decimal" value="'+(materiality/100).toFixed(2)+'"></label><p>'+result.cases.filter(c=>route(c,materiality).startsWith('Materiality')).length+' rounding candidates within threshold. Approval and applied adjustment still required.</p><button id="savePolicy">Apply routing policy</button><p id="policyError" class="error" role="alert"></p></div><div class="panel"><h3>Negative controls: valid transactions</h3><p>Equal $5,000 charges are valid when they refer to separate obligations. The validation fixture retains both base and amendment references. Usage of 10,400 against 10,000 committed units with 5% grace produces no overage. Both controls are unflagged.</p></div>';$('export').onclick=exportXlsx;$('savePolicy').onclick=()=>{try{const n=cents($('policy').value);if(n<0||n>100000)throw Error('Choose a threshold from $0 to $1,000.');materiality=n;renderBatch();}catch(e){$('policyError').textContent=e.message;}};workload();}
+function adjustmentTotal(){return [...workflows.values()].reduce((n,w)=>n+w.applied.filter(p=>['Credit memo','Catch-up invoice','Policy write-off'].includes(p.action)).reduce((sum,p)=>sum+p.amount,0),0);}
+function exportXlsx(){
+ const queue=[['case_id','account','rule','category','owner','original_variance_usd','residual_usd','status'],...result.cases.map(c=>{const w=workflows.get(c.id);return [c.id,lookup.get(c.id).account,c.rule,c.category,c.owner,c.variance===null?'':c.variance/100,w.residual===null?'':w.residual/100,w.status];})];
+ const events=[['case_id','event','detail','timestamp'],...[...workflows.values()].flatMap(w=>w.events.map(e=>[w.caseId,e.type,e.detail,e.at]))];
+ const adjustments=[['case_id','action','signed_amount_usd','owner','reason_code','reason','reference'],...[...workflows.values()].flatMap(w=>w.applied.map(a=>[w.caseId,a.action,a.amount/100,a.owner,a.reasonCode,a.note,a.reference]))];
+ const t=result.totals,controls=[['Metric','USD'],['Expected period charges',t.contracted/100],['Scheduled period charges',t.scheduled/100],['Posted gross',t.posted/100],['Applied simulated invoice adjustments',adjustmentTotal()/100],['Simulated adjusted gross',{formula:'B4+B5',value:(t.posted+adjustmentTotal())/100}],['Credits issued',t.issued/100],['Credits applied',t.applied/100],['Open receivable',t.receivable/100],['Confirmed billing magnitude',t.confirmed/100],['Potential duplicate magnitude',t.potential/100],['Upstream order magnitude',t.order/100]];
+ const tie=controlTieOut(result.cases,workflows).all; controls.push(["Open residual net",tie.net/100],["Open residual absolute",tie.absolute/100],["Verified closed original magnitude",tie.closedMagnitude/100]);
+ const proposals=[["case_id","action","signed_amount_usd","owner","reason_code","note","source_reference"],...[...workflows.values()].flatMap(w=>w.proposals.map(a=>[w.caseId,a.action,a.amount/100,a.owner,a.reasonCode,a.note,a.reference]))];
+ const bytes=workbook({Controls:controls,Queue:queue,Proposals:proposals,Adjustments:adjustments,Events:events});
+ const u=URL.createObjectURL(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=u;a.download='billing-review-workpaper.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+}
+function workload(){const v=id=>Math.max(0,Math.min(Number($(id).max),Number($(id).value)||0));const manual=v('weekly')*v('minutes')/60,released=manual*v('eligibility')/100;$('percent').value=v('eligibility')+'%';$('workload').innerHTML=metric('Manual review',manual.toFixed(1)+' h')+metric('Remaining review',(manual-released).toFixed(1)+' h')+metric('Capacity released',released.toFixed(1)+' h')+metric('Gross labor equivalent',fmt(Math.round(released*v('hourly')*100)));}
+
+$('mode').onchange=load;
+$('search').oninput=()=>{page=0;scenario=null;render();};
+$('prev').onclick=()=>{page--;renderQueue();};$('next').onclick=()=>{page++;renderQueue();};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.case){selected=b.dataset.case;renderQueue();}
+ if(b.dataset.view)setView(b.dataset.view);
+ if(b.hasAttribute('data-category')){category=b.dataset.category;scenario=null;page=0;$('search').value='';render();}
+ if(b.dataset.scenario)jump(b.dataset.scenario);
+});
+for(const id of ['weekly','minutes','hourly','eligibility'])$(id).addEventListener('input',workload);
+load();
+}})();</script></body></html>
